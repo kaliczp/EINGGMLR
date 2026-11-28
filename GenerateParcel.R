@@ -205,7 +205,7 @@ if(onlyone) {
     polmult.df[kozterLine, "IRANY"] <- streetangle
 }
 ## Get rotated, shifted coordinates
-    SelectedObjects <- polmult.df[polmult.df$Selected,]
+    SelectedObjects <- polmult.df
     ## Remove texts if exists
     if(length(grep("TX", SelectedObjects$OBJ_FELS)) > 0) {
         SelectedObjects <- SelectedObjects[-grep("TX", SelectedObjects$OBJ_FELS),]
