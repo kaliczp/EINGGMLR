@@ -1,6 +1,7 @@
 BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) {
     require(XML)
     require(sf)
+    require(lwgeom)
     ## To prevent scientific notation
     options(scipen=999)
     ## Get DAT code and class
@@ -99,7 +100,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         ## Coordinates prepcocessing
         coords.matrix <- round(st_coordinates(ParcelPoly[actualParcelPoly,])[, c("X","Y")], 2)
         ## Revers order compared OGC/GML CCW
-        if(st_is_valid(ParcelPoly[actualParcelPoly,])) {
+        if(!st_is_polygon_cw(ParcelPoly[actualParcelPoly,])) {
             coords.matrix <- coords.matrix[nrow(coords.matrix):1,]
         }
         coords <- as.numeric(t(coords.matrix))
@@ -279,7 +280,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
             ## Coordinates prepcocessing
             buildcoords.matrix <- round(st_coordinates(epuletpoly[actbuildingpoly,])[, c("X","Y")], 2)
             ## Revers order compared OGC/GML CCW
-            if(st_is_valid(epuletpoly[actbuildingpoly,])) {
+            if(!st_is_polygon_cw(epuletpoly[actbuildingpoly,])) {
                 buildcoords.matrix <- buildcoords.matrix[nrow(buildcoords.matrix):1,]
             }
             buildcoords <- as.numeric(t(buildcoords.matrix))
