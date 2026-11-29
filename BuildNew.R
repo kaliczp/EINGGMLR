@@ -48,9 +48,11 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
     srsName <- paste0("urn:x-ogc:def:crs:",st_crs(ParcelPoly)$input)
     ## Number of polys
     nrpoly <- nrow(ParcelPoly)
-    ## Generate fids
+    ## Generate fids more to prevent duplication
     allfid <- round(abs(rnorm(1))*10^14) +
-        round(abs(rnorm(nrpoly, sd = 0.01)*10^4))
+        round(abs(rnorm(nrpoly+3, sd = 0.01)*10^4))
+    ## Drop possible duplication and cut to numbers
+    allfid <- unique(allfid)[1:nrpoly]
     currfid <- allfid[currParcelPoly]
     doc <- newXMLDoc()
     ## Meta data creation
