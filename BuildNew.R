@@ -49,9 +49,9 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
     }
     ## Nonresid?
     if(any(DATcode == "BETM")) {
-        NonresidPoly <- fulldf[DATcode == "BETM",]
+        NonresidPolyAlr <- fulldf[DATcode == "BETM",]
         ParcelPoly <- ParcelPoly[!ParcelPoly$OBJ_FELS == "BETM",]
-        NonresidPoly <- rbind(NonresidPoly, fulldf[DATcode == "BF01",])
+        NonresidPolyMino <- fulldf[DATcode == "BF01",]
         ParcelPoly <- ParcelPoly[!ParcelPoly$OBJ_FELS == "BF01",]
     }
     if(any(modDATclass != "B")) {
@@ -184,7 +184,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         ### Alreszl
         ## fid extension
         extrafid <- allfid[actualParcelPoly] + round(abs(rnorm(1, sd = 0.01)*10^5))
-        AlreszPoly <- NonresidPoly[NonresidPoly$OBJ_FELS == "BETM",]
+        AlreszPoly <- NonresidPolyAlr[NonresidPolyAlr$HRSZ == parcelhrsz,]
         ## Create a new alreszl
         parcelNode = newXMLNode("ALRESZLETEK", parent=metadataNode, namespace = "eing")
         addAttributes(parcelNode, "gml:id" = paste0("fid-", extrafid))
@@ -223,8 +223,8 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         addChildren(parcelRing, newXMLNode("posList", paste(coords, collapse = " "), namespace = "gml"))
         alrID <- extrafid # Collect all in one object
         ## Quality class
-        QualityClassPoly <- NonresidPoly[NonresidPoly$OBJ_FELS == "BF01",]
-        extrafid <- extrafid + round(abs(rnorm(1, sd = 0.01)*10^2))
+        QualityClassPoly <- NonresidPolyMino[NonresidPolyMino$HRSZ == parcelhrsz,]
+        extrafid <- extrafid + round(abs(rnorm(1, sd = 0.01)*10^2)) + 1
         ## Create a new quality class
         parcelNode = newXMLNode("TERMOFOLD_MINOSEGI_OSZTALYOK", parent=metadataNode, namespace = "eing")
         addAttributes(parcelNode, "gml:id" = paste0("fid-", extrafid))
