@@ -339,7 +339,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
     }
 ### Points
     ## Random point geneeration related to original
-    currfidother <- currfid[1] + round(abs(rnorm(1))*10^4)
+    currfidother <- currfid[1] + round(abs(rnorm(1))*10^6)
     ## Address coordinate if residential area non-public
     if(DATcode[currParcelPoly[1]] == "BD01") { # Work with more address cordinates!
         suppressWarnings( # Prevent known warning about attributes
@@ -424,6 +424,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
             addChildren(pointPoint, newXMLNode("pos", paste(actualpoint, collapse = " "), namespace = "gml"))
             pontszam <- pontszam + sample(1:5, 1)
         } # For loop actual points
+        currfidother <- currfidother + 6 # Prevent overlaping
     } # For loop actualPointsRowNr
 ### Text preocessing
     if(any(DATclass == "T")) {
