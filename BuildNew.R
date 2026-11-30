@@ -247,12 +247,18 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
         ## MUVEL_AG and FELIRAT PROCESSING
         ## Select code
-        # Search with match()
         QualText <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "FELIRAT", drop = TRUE])
-        muvagChar <- unlist(strsplit(QualText, split = " "))
-        muvagIndex <- match(muvagChar[1], MuvagLookup$charcode)
+        if(QualText == "mk" | QualText == "Ht" | QualText == "E") {
+            muvagCharOnly <- QualText
+            QualClassNr <- 7545
+        } else {
+            muvagChar <- unlist(strsplit(QualText, split = " "))
+            QualClassNr <- 1000001500 + as.numeric(muvagChar[2])
+            muvagCharOnly <- muvagChar[1]
+        }
+        ## Search with match() from lookup table above
+        muvagIndex <- match(muvagCharOnly, MuvagLookup$charcode)
         kodID <- MuvagLookup[muvagIndex, "numcode"]
-        QualClassNr <- as.numeric(muvagChar[2])
         addChildren(parcelNode, newXMLNode("FELIRAT", QualText, namespace = "eing"))
         addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
         ## Text angle
@@ -260,7 +266,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
         addChildren(parcelNode, newXMLNode("MUVEL_AG", kodID, namespace = "eing")) # Nem ism
         addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MIN_OSZT", 1000001500 + QualClassNr, namespace = "eing")) # Nem ism
+        addChildren(parcelNode, newXMLNode("MIN_OSZT", QualClassNr, namespace = "eing")) # Nem ism
         addChildren(parcelNode, newXMLNode("ALR_ID", alrID[1], namespace = "eing")) # Nem ism
         addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
         parcelGeometry <- newXMLNode("geometry", parent=parcelNode, namespace = "eing")
