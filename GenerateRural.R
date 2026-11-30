@@ -1,8 +1,7 @@
 library(sf)
 
 students <- read.table("export.csv", sep = ";", head = TRUE)
-
-studentnr <- 1
+students$Telep <- 1100
 
 onlyone <- TRUE # No neighbours
 megoszt <- TRUE # Double size parcel
@@ -21,7 +20,10 @@ muvelag <- c("Sz", # Szántó
              "Ht" # Halastó
              )
 
-{
+seedvalue <- 1
+
+for(studentnr in 1:nrow(students)){
+    set.seed(seedvalue + studentnr)
     studpos <- studentnr + 10
     parcelwidth <- sample(seq(140,200,by=0.1),1)
     parcellength <- sample(seq(350,800,by=0.1),1)
@@ -118,7 +120,7 @@ muvelag <- c("Sz", # Szántó
     polmult.df[kozterLine, "IRANY"] <- streetangle
   } # !OnlyOne end
 ## Get rotated, shifted coordinates
-    SelectedObjects <- polmult.df[polmult.df$Selected,]
+    SelectedObjects <- polmult.df
     point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 2)
     ## Filter duplicated
     point.coords.eov <- point.coords.eov[!duplicated(point.coords.eov),]
@@ -153,7 +155,8 @@ muvelag <- c("Sz", # Szántó
     polmult.df <- rbind(polmult.df, Alresz, Minoszt)
     ## Add CRS
     st_crs(polmult.df) <- 23700
-    aktfilename <- paste0("Telkek/",gsub(" ", "", students[studentnr,]))
+    aktfilename <- paste0("Telkek/",gsub(" ", "", students[studentnr, "Név"]))
 ### Export gml
-    BuildNew(polmult.df, file = paste0(aktfilename, ".gml"))
+    set.seed(seedvalue + studentnr)
+    BuildNew(polmult.df, file = paste0(aktfilename, ".gml"), TelepulesId = students[studentnr, "Telep"])
 }
