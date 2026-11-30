@@ -152,6 +152,9 @@ for(studentnr in 1:nrow(students)){
         aktmuvel <- sample(muvelag[1:3], 1)
     }
     Minoszt$FELIRAT <- paste(aktmuvel, sample(2:6,1))
+    if(!onlyone) {
+        Minoszt[Minoszt$HRSZ == strhrsz, "FELIRAT"] = "mk"
+    }
     polmult.df <- rbind(polmult.df, Alresz, Minoszt)
     ## Add CRS
     st_crs(polmult.df) <- 23700

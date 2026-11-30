@@ -155,6 +155,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
                                                               streethrsz,
                                                               ")"),
                                                namespace = "eing"))
+            parcelhrsz <- streethrsz # for rural processing
         } else {
             parcelhrsz <- st_drop_geometry(ParcelPoly[actualParcelPoly, "HRSZ", drop = TRUE])
             addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
