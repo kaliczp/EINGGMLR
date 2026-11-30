@@ -4,6 +4,23 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
     require(lwgeom)
     ## To prevent scientific notation
     options(scipen=999)
+    ## Lookup table
+    MuvagLookup <- data.frame(
+        charcode = c("Sz", "R", "L", "Gy", "Sző", "K", "N", "Ft", "E", "Ht", "mk"),
+        numcode = c(
+            4561, #	Szántó
+            4560, #	Rét
+            4558, #	Legelő
+            4554, #	Gyümölcsös
+            4562, #	Szőlő
+            4556, #	Kert
+            4559, #	Nádas
+            4553, #	Fásított terület
+            4552, #	Erdő
+            4555, #	Halastó
+            4557 #	Kivett
+        )
+    )
     ## Get DAT code and class
     DATcode <- as.vector(fulldf[, "OBJ_FELS", drop = TRUE])
     DATclass <- substr(DATcode, start = 1, stop = 1 )
@@ -228,23 +245,6 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         parcelhrsz <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "HRSZ", drop = TRUE])
         addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
         ## MUVEL_AG and FELIRAT PROCESSING
-        ## Lookup table
-        MuvagLookup <- data.frame(
-            charcode = c("Sz", "R", "L", "Gy", "Sző", "K", "N", "Ft", "E", "Ht", "mk"),
-            numcode = c(
-                4561, #	Szántó
-                4560, #	Rét
-                4558, #	Legelő
-                4554, #	Gyümölcsös
-                4562, #	Szőlő
-                4556, #	Kert
-                4559, #	Nádas
-                4553, #	Fásított terület
-                4552, #	Erdő
-                4555, #	Halastó
-                4557 #	Kivett
-            )
-        )
         ## Select code
         # Search with match()
         QualText <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "FELIRAT", drop = TRUE])
