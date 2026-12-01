@@ -120,7 +120,7 @@ for(studentnr in 1:nrow(students)){
     polmult.df[kozterLine, "IRANY"] <- streetangle
   } # !OnlyOne end
 ## Get rotated, shifted coordinates
-    SelectedObjects <- polmult.df
+    SelectedObjects <- rbind(polmult.df[polmult.df$Selected,], polmult.df[!polmult.df$Selected,])
     point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 2)
     ## Filter duplicated
     point.coords.eov <- point.coords.eov[!duplicated(point.coords.eov),]
