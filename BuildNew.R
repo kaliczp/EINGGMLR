@@ -115,7 +115,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
     }
     for(actualParcelPoly in orderedParcelPoly) {
         ## Coordinates prepcocessing
-        coords.matrix <- round(st_coordinates(ParcelPoly[actualParcelPoly,])[, c("X","Y")], 2)
+        coords.matrix <- round(st_coordinates(ParcelPoly[actualParcelPoly,])[, c("X","Y")], 3)
         ## Revers order compared OGC/GML CCW
         if(!st_is_polygon_cw(ParcelPoly[actualParcelPoly,])) {
             coords.matrix <- coords.matrix[nrow(coords.matrix):1,]
@@ -285,7 +285,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         buildfid <- currfid[1] + round(abs(rnorm(1))*10) + 1:buildnum
         for(actbuildingpoly in 1:buildnum) {
             ## Coordinates prepcocessing
-            buildcoords.matrix <- round(st_coordinates(epuletpoly[actbuildingpoly,])[, c("X","Y")], 2)
+            buildcoords.matrix <- round(st_coordinates(epuletpoly[actbuildingpoly,])[, c("X","Y")], 3)
             ## Revers order compared OGC/GML CCW
             if(!st_is_polygon_cw(epuletpoly[actbuildingpoly,])) {
                 buildcoords.matrix <- buildcoords.matrix[nrow(buildcoords.matrix):1,]
@@ -440,7 +440,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         texts$FID <- currfidother + 1:textnum
         for(acttextrow in 1:textnum) {
             actualtext <- texts[acttextrow, ]
-            textpoint <- round(st_coordinates(actualtext),2)
+            textpoint <- round(st_coordinates(actualtext),3)
         textNode <- newXMLNode("FELIRATOK", parent=metadataNode, namespace = "eing")
             addAttributes(textNode, "gml:id" = paste0("fid-", actualtext$FID))
         pointBounded <- newXMLNode("boundedBy", parent=textNode, namespace = "gml")

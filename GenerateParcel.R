@@ -65,18 +65,18 @@ if(onlyone) {
     }
     if(egyesit) {
         pol4 <- pol3 + rep(c(parcelwidth, 0), 5)
-        increase.width <- round(abs(rnorm(1)),2)
+        increase.width <- round(abs(rnorm(1)),3)
         polmult <- st_sfc(pol1,
                       pol2,
                       pol3,
                       pol4+
-                      c(0,0,increase.width,0,increase.width + round(rnorm(1, sd = 0.1),2),0,0,0,0,0))
+                      c(0,0,increase.width,0,increase.width + round(rnorm(1, sd = 0.1),3),0,0,0,0,0))
         PolySelect <- c(FALSE, TRUE, TRUE, FALSE)
     } else {
     polmult <- st_sfc(pol1,
                       pol2,
                       pol3 +
-                  c(0,0,round(rnorm(1,sd = 0.1),2),0,round(rnorm(1, sd = 0.1),2),0,0,0,0,0))
+                  c(0,0,round(rnorm(1,sd = 0.1),2),0,round(rnorm(1, sd = 0.1),3),0,0,0,0,0))
         PolySelect <- c(FALSE, TRUE, FALSE)
     }
     polmult.df <- st_sf(data.frame(Selected = PolySelect, geom=polmult))
@@ -210,7 +210,7 @@ if(onlyone) {
     if(length(grep("TX", SelectedObjects$OBJ_FELS)) > 0) {
         SelectedObjects <- SelectedObjects[-grep("TX", SelectedObjects$OBJ_FELS),]
     }
-    point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 2)
+    point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 3)
 ## Filter duplicated
 point.coords.eov <- point.coords.eov[!duplicated(point.coords.eov),]
     if(polmult.df[1,]$OBJ_FELS == "BC01") { # Parcel is public or residential?

@@ -49,7 +49,7 @@ for(studentnr in 1:nrow(students)){
     polmult <- st_sfc(pol1,
                       pol2,
                       pol3 +
-                  c(0,0,round(rnorm(1,sd = 0.1),2),0,round(rnorm(1, sd = 0.1),2),0,0,0,0,0))
+                  c(0,0,round(rnorm(1,sd = 0.1),3),0,round(rnorm(1, sd = 0.1),3),0,0,0,0,0))
     polmult.df <- st_sf(data.frame(Selected = c(F,T,F), geom=polmult))
   } else { # !OnlyOne else
         polmult <- st_sfc(pol1)
@@ -121,7 +121,7 @@ for(studentnr in 1:nrow(students)){
   } # !OnlyOne end
 ## Get rotated, shifted coordinates
     SelectedObjects <- rbind(polmult.df[polmult.df$Selected,], polmult.df[!polmult.df$Selected,])
-    point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 2)
+    point.coords.eov <- round(st_coordinates(SelectedObjects)[, c("X","Y")], 3)
     ## Filter duplicated
     point.coords.eov <- point.coords.eov[!duplicated(point.coords.eov),]
     ReszlPoints <- st_sf(data.frame(Selected = T,
