@@ -5,6 +5,7 @@ students$Telep <- 1100
 
 onlyone <- TRUE # No neighbours
 megoszt <- TRUE # Double size parcel
+doublMinoszt <- FALSE
 MeasureLine <- FALSE
 source("Common.R")
 source("BuildNew.R")
@@ -151,7 +152,17 @@ for(studentnr in 1:nrow(students)){
     } else {
         aktmuvel <- sample(muvelag[1:3], 1)
     }
-    Minoszt$FELIRAT <- paste(aktmuvel, sample(2:6,1))
+    defaultMinOszt <- sample(2:6,1)
+    if(doublMinOszt) {
+        ## Select new MinOszt
+        secondMinOszt <- ifelse(defaultMinOszt < 3,
+                                defaultMinOszt + 1,
+                                defaultMinOszt - 1
+                                )
+        ## Divide Minoszt polygons
+    } else {
+        Minoszt$FELIRAT <- paste(aktmuvel, defaultMinOszt)
+    }
     if(!onlyone) {
         Minoszt[Minoszt$HRSZ == strhrsz, "FELIRAT"] = "mk"
     }
