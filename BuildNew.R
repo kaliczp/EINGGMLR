@@ -48,9 +48,20 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         error("No points (AC DAT class)included")
     }
     ## Nonresid?
-    if(any(DATcode == "BETM")) {
+    if(any(DATcode %in% c("BETM", "BE01", "BF01"))) {
+        ## BETM can be appeare even paralell with BE01
+        if(any(DATcode == "BETM")) {
         NonresidPolyAlr <- fulldf[DATcode == "BETM",]
         ParcelPoly <- ParcelPoly[!ParcelPoly$OBJ_FELS == "BETM",]
+        }
+        if(any(DATcode == "BE01")) {
+            if(any(ls() == "NonresidPolyAlr")) {
+                NonresidPolyAlr <- rbind(NonresidPolyAlr, fulldf[DATcode == "BE01",])
+            } else {
+                NonresidPolyAlr <- fulldf[DATcode == "BE01",]
+            }
+        }
+        ParcelPoly <- ParcelPoly[!ParcelPoly$OBJ_FELS == "BE01",]
         NonresidPolyMino <- fulldf[DATcode == "BF01",]
         ParcelPoly <- ParcelPoly[!ParcelPoly$OBJ_FELS == "BF01",]
     }
