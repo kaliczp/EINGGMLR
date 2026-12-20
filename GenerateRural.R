@@ -5,7 +5,7 @@ students$Telep <- 1100
 
 onlyone <- TRUE # No neighbours
 megoszt <- TRUE # Double size parcel
-doublMinoszt <- FALSE
+doublMinOszt <- FALSE
 TrueSubParcel <- FALSE
 MeasureLine <- FALSE
 source("Common.R")
