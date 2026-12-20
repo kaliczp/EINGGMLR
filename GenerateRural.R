@@ -148,9 +148,9 @@ for(studentnr in 1:nrow(students)){
     Minoszt <- SelectedObjects
     Minoszt$OBJ_FELS <- "BF01"
     if(onlyone) {
-        aktmuvel <- sample(muvelag, 1)
+        aktmuvel <- sample(muvelag[-1], 1)
     } else {
-        aktmuvel <- sample(muvelag[1:3], 1)
+        aktmuvel <- sample(muvelag[1:5], 1)
     }
     defaultMinOszt <- sample(2:6,1)
     if(doublMinOszt) {
