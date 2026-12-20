@@ -6,6 +6,7 @@ students$Telep <- 1100
 onlyone <- TRUE # No neighbours
 megoszt <- TRUE # Double size parcel
 doublMinoszt <- FALSE
+TrueSubParcel <- FALSE
 MeasureLine <- FALSE
 source("Common.R")
 source("BuildNew.R")
@@ -143,8 +144,6 @@ for(studentnr in 1:nrow(students)){
                          )
     polmult.df <- rbind(polmult.df, ReszlPoints)
     ## Additional selected
-    Alresz <- SelectedObjects
-    Alresz$OBJ_FELS <- "BETM"
     Minoszt <- SelectedObjects
     Minoszt$OBJ_FELS <- "BF01"
     if(onlyone) {
@@ -165,6 +164,13 @@ for(studentnr in 1:nrow(students)){
     }
     if(!onlyone) {
         Minoszt[Minoszt$HRSZ == strhrsz, "FELIRAT"] = "mk"
+    }
+    ## SubParcel generation
+    Alresz <- SelectedObjects
+    if(TrueSubParcel) {
+        Alresz$OBJ_FELS <- "BE01"
+    } else {
+        Alresz$OBJ_FELS <- "BETM"
     }
     polmult.df <- rbind(polmult.df, Alresz, Minoszt)
     ## Add CRS
