@@ -160,7 +160,11 @@ for(studentnr in 1:nrow(students)){
                                 )
         ## Divide Minoszt polygons
     } else {
-        Minoszt$FELIRAT <- paste(aktmuvel, defaultMinOszt)
+        if(aktmuvel %in% c("E", "Ht")) {
+            Minoszt$FELIRAT <- aktmuvel
+        } else {
+            Minoszt$FELIRAT <- paste(aktmuvel, defaultMinOszt)
+        }
     }
     if(!onlyone) {
         Minoszt[Minoszt$HRSZ == strhrsz, "FELIRAT"] = "mk"
