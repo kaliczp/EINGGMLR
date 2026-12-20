@@ -193,101 +193,102 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
         foldrID <- allfid[actualParcelPoly] # Collect all actual parcelID
 ### Create alrészlet in the case of rural parcels.
     if(Fekves[1] == 3720) {
-        ### Alreszl
         ## fid extension
         extrafid <- allfid[actualParcelPoly] + round(abs(rnorm(1, sd = 0.01)*10^5))
-        AlreszPoly <- NonresidPolyAlr[NonresidPolyAlr$HRSZ == parcelhrsz,]
-        ## Create a new alreszl
-        parcelNode = newXMLNode("ALRESZLETEK", parent=metadataNode, namespace = "eing")
-        addAttributes(parcelNode, "gml:id" = paste0("fid-", extrafid))
-        parcelBounded <- newXMLNode("boundedBy", parent=parcelNode, namespace = "gml")
-        parcelEnvelope <- newXMLNode("Envelope", parent=parcelBounded, namespace = "gml")
-        addAttributes(parcelEnvelope, srsDimension = 2, srsName = srsName)
-        addChildren(parcelEnvelope, newXMLNode("lowerCorner", paste(min(coords.matrix[,1]), min(coords.matrix[,2])), namespace = "gml"))
-        addChildren(parcelEnvelope, newXMLNode("upperCorner", paste(max(coords.matrix[,1]), max(coords.matrix[,2])), namespace = "gml"))
-        addChildren(parcelNode, newXMLNode("GEOBJ_ID", extrafid, namespace = "eing"))
-        actDATcode <- as.character(AlreszPoly[,"OBJ_FELS", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("OBJ_FELS", actDATcode, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("RETEG_ID", 21, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("RETEG_NEV", "Alrészletek" , namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("JOGI_STATUSZ", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MODOSITAS_DATUM", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("TELEPULES_ID", TelepulesId, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("FEKVES", Fekves, namespace = "eing"))
-        parcelhrsz <- st_drop_geometry(AlreszPoly[AlreszPoly, "HRSZ", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
-        parcelhrszfelirat <- ifelse(Fekves == 3719, parcelhrsz, paste0("0",parcelhrsz))
-        addChildren(parcelNode, newXMLNode("ALATORES", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("FELIRAT", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
-        ## Text angle
-        textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MUVEL_AG", 1000001970, namespace = "eing")) # Nem ism
-        addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
-        parcelGeometry <- newXMLNode("geometry", parent=parcelNode, namespace = "eing")
-        parcelPolygon <- newXMLNode("Polygon", parent=parcelGeometry, namespace = "gml")
-        addAttributes(parcelPolygon, srsDimension = 2, srsName = srsName)
-        parcelExterior <- newXMLNode("exterior", parent=parcelPolygon, namespace = "gml")
-        parcelRing <- newXMLNode("LinearRing", parent=parcelExterior, namespace = "gml")
-        addAttributes(parcelRing, srsDimension = 2)
-        addChildren(parcelRing, newXMLNode("posList", paste(coords, collapse = " "), namespace = "gml"))
-        alrID <- extrafid # Collect all in one object
-        ## Quality class
-        QualityClassPoly <- NonresidPolyMino[NonresidPolyMino$HRSZ == parcelhrsz,]
-        extrafid <- extrafid + round(abs(rnorm(1, sd = 0.01)*10^2)) + 1
-        ## Create a new quality class
-        parcelNode = newXMLNode("TERMOFOLD_MINOSEGI_OSZTALYOK", parent=metadataNode, namespace = "eing")
-        addAttributes(parcelNode, "gml:id" = paste0("fid-", extrafid))
-        parcelBounded <- newXMLNode("boundedBy", parent=parcelNode, namespace = "gml")
-        parcelEnvelope <- newXMLNode("Envelope", parent=parcelBounded, namespace = "gml")
-        addAttributes(parcelEnvelope, srsDimension = 2, srsName = srsName)
-        addChildren(parcelEnvelope, newXMLNode("lowerCorner", paste(min(coords.matrix[,1]), min(coords.matrix[,2])), namespace = "gml"))
-        addChildren(parcelEnvelope, newXMLNode("upperCorner", paste(max(coords.matrix[,1]), max(coords.matrix[,2])), namespace = "gml"))
-        addChildren(parcelNode, newXMLNode("GEOBJ_ID", extrafid, namespace = "eing"))
-        actDATcode <- as.character(QualityClassPoly[,"OBJ_FELS", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("OBJ_FELS", actDATcode, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("RETEG_ID", 23, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("RETEG_NEV", "Termőföld-minőségi osztályok" , namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("JOGI_STATUSZ", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MODOSITAS_DATUM", namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("TELEPULES_ID", TelepulesId, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("FEKVES", Fekves, namespace = "eing"))
-        parcelhrsz <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "HRSZ", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
-        ## MUVEL_AG and FELIRAT PROCESSING
-        ## Select code
-        QualText <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "FELIRAT", drop = TRUE])
-        if(QualText == "mk" | QualText == "Ht" | QualText == "E") {
-            muvagCharOnly <- QualText
-            QualClassNr <- 7545
-        } else {
-            muvagChar <- unlist(strsplit(QualText, split = " "))
-            QualClassNr <- 1000001500 + as.numeric(muvagChar[2])
-            muvagCharOnly <- muvagChar[1]
-        }
-        ## Search with match() from lookup table above
-        muvagIndex <- match(muvagCharOnly, MuvagLookup$charcode)
-        kodID <- MuvagLookup[muvagIndex, "numcode"]
-        addChildren(parcelNode, newXMLNode("FELIRAT", QualText, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
-        ## Text angle
-        textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
-        addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MUVEL_AG", kodID, namespace = "eing")) # Nem ism
-        addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
-        addChildren(parcelNode, newXMLNode("MIN_OSZT", QualClassNr, namespace = "eing")) # Nem ism
-        addChildren(parcelNode, newXMLNode("ALR_ID", alrID[1], namespace = "eing")) # Nem ism
-        addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
-        parcelGeometry <- newXMLNode("geometry", parent=parcelNode, namespace = "eing")
-        parcelPolygon <- newXMLNode("Polygon", parent=parcelGeometry, namespace = "gml")
-        addAttributes(parcelPolygon, srsDimension = 2, srsName = srsName)
-        parcelExterior <- newXMLNode("exterior", parent=parcelPolygon, namespace = "gml")
-        parcelRing <- newXMLNode("LinearRing", parent=parcelExterior, namespace = "gml")
-        addAttributes(parcelRing, srsDimension = 2)
-        addChildren(parcelRing, newXMLNode("posList", paste(coords, collapse = " "), namespace = "gml"))
-    } # End of rural ALR, MIN
+            alrID <- extrafid # Collect all in one object
+#### Quality class
+            QualityClassPoly <- NonresidPolyMino[NonresidPolyMino$HRSZ == parcelhrsz,]
+            extrafid <- extrafid + round(abs(rnorm(1, sd = 0.01)*10^2)) + 1
+            ## Create a new quality class
+            parcelNode = newXMLNode("TERMOFOLD_MINOSEGI_OSZTALYOK", parent=metadataNode, namespace = "eing")
+            addAttributes(parcelNode, "gml:id" = paste0("fid-", extrafid))
+            parcelBounded <- newXMLNode("boundedBy", parent=parcelNode, namespace = "gml")
+            parcelEnvelope <- newXMLNode("Envelope", parent=parcelBounded, namespace = "gml")
+            addAttributes(parcelEnvelope, srsDimension = 2, srsName = srsName)
+            addChildren(parcelEnvelope, newXMLNode("lowerCorner", paste(min(coords.matrix[,1]), min(coords.matrix[,2])), namespace = "gml"))
+            addChildren(parcelEnvelope, newXMLNode("upperCorner", paste(max(coords.matrix[,1]), max(coords.matrix[,2])), namespace = "gml"))
+            addChildren(parcelNode, newXMLNode("GEOBJ_ID", extrafid, namespace = "eing"))
+            actDATcode <- as.character(QualityClassPoly[,"OBJ_FELS", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("OBJ_FELS", actDATcode, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("RETEG_ID", 23, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("RETEG_NEV", "Termőföld-minőségi osztályok" , namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("JOGI_STATUSZ", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("MODOSITAS_DATUM", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("TELEPULES_ID", TelepulesId, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("FEKVES", Fekves, namespace = "eing"))
+            parcelhrsz <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "HRSZ", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
+            ## MUVEL_AG and FELIRAT PROCESSING
+            ## Select code
+            QualText <- st_drop_geometry(QualityClassPoly[QualityClassPoly, "FELIRAT", drop = TRUE])
+            if(QualText == "mk" | QualText == "Ht" | QualText == "E") {
+                muvagCharOnly <- QualText
+                QualClassNr <- 7545
+            } else {
+                muvagChar <- unlist(strsplit(QualText, split = " "))
+                QualClassNr <- 1000001500 + as.numeric(muvagChar[2])
+                muvagCharOnly <- muvagChar[1]
+            }
+            ## Search with match() from lookup table above
+            muvagIndex <- match(muvagCharOnly, MuvagLookup$charcode)
+            kodID <- MuvagLookup[muvagIndex, "numcode"]
+            addChildren(parcelNode, newXMLNode("FELIRAT", QualText, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
+            ## Text angle
+            textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("MUVEL_AG", kodID, namespace = "eing")) # Nem ism
+            addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("MIN_OSZT", QualClassNr, namespace = "eing")) # Nem ism
+            addChildren(parcelNode, newXMLNode("ALR_ID", alrID[1], namespace = "eing")) # Nem ism
+            addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
+            parcelGeometry <- newXMLNode("geometry", parent=parcelNode, namespace = "eing")
+            parcelPolygon <- newXMLNode("Polygon", parent=parcelGeometry, namespace = "gml")
+            addAttributes(parcelPolygon, srsDimension = 2, srsName = srsName)
+            parcelExterior <- newXMLNode("exterior", parent=parcelPolygon, namespace = "gml")
+            parcelRing <- newXMLNode("LinearRing", parent=parcelExterior, namespace = "gml")
+            addAttributes(parcelRing, srsDimension = 2)
+            addChildren(parcelRing, newXMLNode("posList", paste(coords, collapse = " "), namespace = "gml"))
+### Alreszl sub-parcel creation
+            AlreszPoly <- NonresidPolyAlr[NonresidPolyAlr$HRSZ == parcelhrsz,]
+            ## Create a new alreszl
+            parcelNode = newXMLNode("ALRESZLETEK", parent=metadataNode, namespace = "eing")
+            addAttributes(parcelNode, "gml:id" = paste0("fid-", alrID))
+            parcelBounded <- newXMLNode("boundedBy", parent=parcelNode, namespace = "gml")
+            parcelEnvelope <- newXMLNode("Envelope", parent=parcelBounded, namespace = "gml")
+            addAttributes(parcelEnvelope, srsDimension = 2, srsName = srsName)
+            addChildren(parcelEnvelope, newXMLNode("lowerCorner",paste(min(coords.matrix[,1]), min(coords.matrix[,2])), namespace = "gml"))
+            addChildren(parcelEnvelope, newXMLNode("upperCorner", paste(max(coords.matrix[,1]), max(coords.matrix[,2])), namespace = "gml"))
+            addChildren(parcelNode, newXMLNode("GEOBJ_ID", alrID, namespace = "eing"))
+            actDATcode <- as.character(AlreszPoly[,"OBJ_FELS", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("OBJ_FELS", actDATcode, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("RETEG_ID", 21, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("RETEG_NEV", "Alrészletek" , namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("JOGI_STATUSZ", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("MODOSITAS_DATUM", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("TELEPULES_ID", TelepulesId, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("FEKVES", Fekves, namespace = "eing"))
+            parcelhrsz <- st_drop_geometry(AlreszPoly[AlreszPoly, "HRSZ", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("HRSZ", parcelhrsz, namespace = "eing"))
+            parcelhrszfelirat <- ifelse(Fekves == 3719, parcelhrsz, paste0("0",parcelhrsz))
+            addChildren(parcelNode, newXMLNode("ALATORES", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("FELIRAT", namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
+            ## Text angle
+            textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
+            addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
+            alrMuvag <- ifelse(actDATcode == "BETM", 1000001970, muvagIndex)
+            addChildren(parcelNode, newXMLNode("MUVEL_AG", alrMuvag, namespace = "eing")) # Nem ism
+            addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
+            addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
+            parcelGeometry <- newXMLNode("geometry", parent=parcelNode, namespace = "eing")
+            parcelPolygon <- newXMLNode("Polygon", parent=parcelGeometry, namespace = "gml")
+            addAttributes(parcelPolygon, srsDimension = 2, srsName = srsName)
+            parcelExterior <- newXMLNode("exterior", parent=parcelPolygon, namespace = "gml")
+            parcelRing <- newXMLNode("LinearRing", parent=parcelExterior, namespace = "gml")
+            addAttributes(parcelRing, srsDimension = 2)
+            addChildren(parcelRing, newXMLNode("posList", paste(coords, collapse = " "), namespace = "gml"))
+        } # End of rural ALR, MIN
     } # for foldr
 
 ### Building
