@@ -231,13 +231,13 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
             }
             ## Search with match() from lookup table above
             muvagIndex <- match(muvagCharOnly, MuvagLookup$charcode)
-            kodID <- MuvagLookup[muvagIndex, "numcode"]
+            muvagKodID <- MuvagLookup[muvagIndex, "numcode"]
             addChildren(parcelNode, newXMLNode("FELIRAT", QualText, namespace = "eing"))
             addChildren(parcelNode, newXMLNode("SZINT", 0, namespace = "eing"))
             ## Text angle
             textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
             addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
-            addChildren(parcelNode, newXMLNode("MUVEL_AG", kodID, namespace = "eing")) # Nem ism
+            addChildren(parcelNode, newXMLNode("MUVEL_AG", muvagKodID, namespace = "eing")) # Nem ism
             addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
             addChildren(parcelNode, newXMLNode("MIN_OSZT", QualClassNr, namespace = "eing")) # Nem ism
             addChildren(parcelNode, newXMLNode("ALR_ID", alrID[1], namespace = "eing")) # Nem ism
@@ -277,7 +277,7 @@ BuildNew <- function(fulldf, file = NULL, adminarea = NULL, TelepulesId = 3400) 
             ## Text angle
             textangle <- as.character(ParcelPoly[actualParcelPoly,"IRANY", drop = TRUE])
             addChildren(parcelNode, newXMLNode("IRANY", textangle, namespace = "eing"))
-            alrMuvag <- ifelse(actDATcode == "BETM", 1000001970, muvagIndex)
+            alrMuvag <- ifelse(actDATcode == "BETM", 1000001970, muvagKodID)
             addChildren(parcelNode, newXMLNode("MUVEL_AG", alrMuvag, namespace = "eing")) # Nem ism
             addChildren(parcelNode, newXMLNode("JOGI_TERULET", adminareagen, namespace = "eing"))
             addChildren(parcelNode, newXMLNode("FRSZ_ID", foldrID[1], namespace = "eing")) # Nem ism
