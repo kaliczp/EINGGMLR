@@ -101,7 +101,6 @@ for(studentnr in 1:nrow(students)){
     ## FELIRAT field
     polmult.df$FELIRAT <- NA
     kozterLine <- grep("BC", polmult.df[, "OBJ_FELS", drop = TRUE])
-### Rotate polys
     ## In case of measure line
     if(MeasureLine) {
         st_cast(polmult.df, "MULTIPOINT")
@@ -110,6 +109,7 @@ for(studentnr in 1:nrow(students)){
         polmult.df <- cbind(polmult.df, OBJ_FELS = "BD02")
         polmult.df$FELIRAT <- NA
   } # !OnlyOne end
+### Rotate and shift polys
     polmult.df$geometry<-polmult.df$geometry*rot(studpos * pi/40) + c(864000, 100000)
 ### Text rotation angle
     szovegszog <- studpos*180/40 - 90
