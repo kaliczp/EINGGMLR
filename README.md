@@ -17,3 +17,7 @@
 
 # ogrinfo
 `ogrinfo -ro -al -so EINGGMLR/Telkek/KaliczPéter.gml`
+
+# Földkönyv
+## fop
+fop --help
