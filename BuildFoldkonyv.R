@@ -74,5 +74,5 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     if(is.null(file)) {
         file <- "foldkonyv_general.xml"
     }
-    saveXML(doc, file = file, encoding = "UTF-8")
+    saveXML(doc, file = file, encoding = "UTF-8", prefix = "")
 }
