@@ -1,7 +1,7 @@
 library(sf)
 
 students <- read.table("export.csv", sep = ";", head = TRUE)
-students$Telep <- 1100
+students$Telep <- 1201
 
 onlyone <- TRUE # No neighbours
 megoszt <- TRUE # Double size parcel
