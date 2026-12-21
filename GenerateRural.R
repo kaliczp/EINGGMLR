@@ -183,4 +183,5 @@ for(studentnr in 1:nrow(students)){
 ### Export gml
     set.seed(seedvalue + studentnr)
     BuildNew(polmult.df, file = paste0(aktfilename, ".gml"), TelepulesId = students[studentnr, "Telep"])
+    BuildFoldkonyv(polmult.df, file = paste0(aktfilename, ".xml"))
 }
