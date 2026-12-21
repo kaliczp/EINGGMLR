@@ -10,6 +10,7 @@ TrueSubParcel <- FALSE
 MeasureLine <- FALSE
 source("Common.R")
 source("BuildNew.R")
+source("BuildFoldkonyv.R")
 muvelag <- c("Sz", # Szántó
              "R", # Rét
              "L", # Legelő
