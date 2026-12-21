@@ -37,6 +37,11 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     newXMLNode("viseltUtonev1",  aktName[2], parent = adat)
     newXMLNode("anyjaSzuletesiCsaladnev", "Kovács", parent = adat)
     newXMLNode("anyjaSzuletesiUtonev1",  "Rozália", parent = adat)
+    newXMLNode("szuletesiEv",  sample(1950:1980,1), parent = adat)
+    lakcim <- newXMLNode("allandoLakcim", parent = adat)
+    newXMLNode("telepules", "SOPRON", parent = lakcim)
+    newXMLNode("iranyitoszam", 9400, parent = lakcim)
+    newXMLNode("kozteruletNev", "Kis utca 5", parent = lakcim)
 
     ## Save file
     if(is.null(file)) {
