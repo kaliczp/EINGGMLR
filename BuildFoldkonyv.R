@@ -23,6 +23,14 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     newXMLNode("fekves", "KULTERULET", parent = azonosito)
     newXMLNode("hrsz", akthrsz, parent = azonosito)
 
+    ingatlantype <- newXMLNode("ingatlanTipus", parent = ingatlanDTO)
+    newXMLNode("value", "Földrészlet", parent = ingatlantype)
+
+    ## Basic data
+    basicdata <- newXMLNode("alapadatok", parent = ingatlanDTO)
+    newXMLNode("type", "FOLDRESZLET", parent = basicdata)
+    newXMLNode("albetetSzam", 0, parent = basicdata)
+
     ## Owner
     tullap2 <- newXMLNode("tullap2Bejegyzesek", parent = ingatlanDTO)
     newXMLNode("bejegyzesSorszam", "6", parent = tullap2)
