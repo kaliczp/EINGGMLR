@@ -4,6 +4,9 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     ## HRSZ extraction
     hrszs <- unique(fulldf[, "HRSZ", drop = TRUE])
 
+    parcelArea <- 3793
+    cadastrInc <- "11,19"
+
     ## Document root
     doc <- newXMLDoc()
     root <- newXMLNode("ingatlanok", doc = doc)
@@ -38,9 +41,11 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
                    sample(1996:2020, 1),
                    sep = "/"),
                parent = hatarozat)
-    newXMLNode("kataszteriJovedelem", "13,45", parent = basicdata)
-    newXMLNode("terulet", 2111, parent = basicdata)
-    newXMLNode("alreszletek", parent = basicdata)
+    newXMLNode("kataszteriJovedelem", cadastrInc, parent = basicdata)
+    newXMLNode("terulet", parcelArea, parent = basicdata)
+
+    ## SubParcels
+    alreszl <- newXMLNode("alreszletek", parent = basicdata)
 
     ## Owner
     tullap2 <- newXMLNode("tullap2Bejegyzesek", parent = ingatlanDTO)
