@@ -73,6 +73,8 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
              , parent = tullap2)
     newXMLNode("bejegyzesSzovegesTartalmaKiegeszitoadatok",
                "Jogállás: TULAJDONOS\nTulajdoni hányad: 1/1\nJogcím: adásvétel\nUtalás: II/4", parent = tullap2)
+    jogkod <- newXMLNode("jogKod", parent = tullap2)
+    newXMLNode("value", "Tulajdonjog", parent = jogkod)
     jogosult <- newXMLNode("jogosult", parent = tullap2)
     newXMLNode("type", "TERMESZETES_SZEMELY", parent = jogosult)
     adat <- newXMLNode("adat", parent = jogosult)
