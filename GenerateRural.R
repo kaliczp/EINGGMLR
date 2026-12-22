@@ -11,17 +11,6 @@ MeasureLine <- FALSE
 source("Common.R")
 source("BuildNew.R")
 source("BuildFoldkonyv.R")
-muvelag <- c("Sz", # Szántó
-             "R", # Rét
-             "L", # Legelő
-             "Gy", # Gyümölcsös
-             "Sző", # Szőlő
-             "K", # Kert
-             "N", # Nádas
-             "Ft", #Fásított terület
-             "E", # Erdő
-             "Ht" # Halastó
-             )
 
 seedvalue <- 1
 
@@ -148,9 +137,9 @@ for(studentnr in 1:nrow(students)){
     Minoszt <- SelectedObjects
     Minoszt$OBJ_FELS <- "BF01"
     if(onlyone) {
-        aktmuvel <- sample(muvelag[-1], 1)
+        aktmuvel <- sample(MuvagLookup[c(-1,-11), "charcode"], 1)
     } else {
-        aktmuvel <- sample(muvelag[1:5], 1)
+        aktmuvel <- sample(MuvagLookup[1:5, "charcode"], 1)
     }
     defaultMinOszt <- sample(2:6,1)
     if(doublMinOszt) {
