@@ -6,6 +6,7 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
 
     parcelArea <- 3793
     cadastrInc <- "11,19"
+    qualclass <- 5
 
     ## Document root
     doc <- newXMLDoc()
@@ -58,6 +59,12 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
                    sep = "/"),
                parent = hatarozat)
     newXMLNode("jel", "TM", parent = alreszl)
+
+    ## Quality class
+    qualityclasses <- newXMLNode("minosegiOsztalyok", parent = alreszl)
+    qualityclass <- newXMLNode("minosegiOsztaly", parent = qualityclasses)
+    newXMLNode("value", paste(qualclass, "osztály"), parent = qualityclass)
+    newXMLNode("terulet", parcelArea, parent = qualityclasses)
 
     ## Owner
     tullap2 <- newXMLNode("tullap2Bejegyzesek", parent = ingatlanDTO)
