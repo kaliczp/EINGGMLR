@@ -54,6 +54,8 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
                    format(Sys.Date() - sample(9000:9500,1), format = "%Y.%m.%d"),
                    sep = "/")
              , parent = tullap2)
+    newXMLNode("bejegyzesSzovegesTartalmaKiegeszitoadatok",
+               "Jogállás: TULAJDONOS\nTulajdoni hányad: 1/1\nJogcím: adásvétel\nUtalás: II/4", parent = tullap2)
     jogosult <- newXMLNode("jogosult", parent = tullap2)
     newXMLNode("type", "TERMESZETES_SZEMELY", parent = jogosult)
     adat <- newXMLNode("adat", parent = jogosult)
