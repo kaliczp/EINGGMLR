@@ -46,6 +46,18 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
 
     ## SubParcels
     alreszl <- newXMLNode("alreszletek", parent = basicdata)
+    muvag <- newXMLNode("muvelesiAg", parent = alreszl)
+    newXMLNode("value", "Szántó", parent = muvag)
+    newXMLNode("terulet", parcelArea, parent = alreszl)
+    newXMLNode("kataszteriJovedelem", cadastrInc, parent = alreszl)
+    hatarozat <- newXMLNode("bejegyzoHatarozat", parent = alreszl)
+    newXMLNode("hatarozatszam",
+               paste(
+                   sample(88888:99999, 1),
+                   sample(1996:2020, 1),
+                   sep = "/"),
+               parent = hatarozat)
+    newXMLNode("jel", "TM", parent = alreszl)
 
     ## Owner
     tullap2 <- newXMLNode("tullap2Bejegyzesek", parent = ingatlanDTO)
