@@ -3,10 +3,15 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
 
     ## HRSZ extraction
     hrszs <- unique(fulldf[, "HRSZ", drop = TRUE])
-
     parcelArea <- 3793
     cadastrInc <- "11,19"
-    qualclass <- 5
+    ## Get landcover
+    QualText <- fulldf[fulldf$HRSZ == hrszs[1] & fulldf$OBJ_FELS == "BF01", "FELIRAT", drop = TRUE]
+    muvagChar <- unlist(strsplit(QualText, split = " "))
+    muvagIndex <- match(muvagChar[1], MuvagLookup$charcode)
+    muvagName <- MuvagLookup[muvagIndex, "Name"]
+    ## Quality class
+    qualclass <- muvagChar[2]
 
     ## Document root
     doc <- newXMLDoc()
@@ -48,7 +53,7 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     ## SubParcels
     alreszl <- newXMLNode("alreszletek", parent = basicdata)
     muvag <- newXMLNode("muvelesiAg", parent = alreszl)
-    newXMLNode("value", "Szántó", parent = muvag)
+    newXMLNode("value", muvagName, parent = muvag)
     newXMLNode("terulet", parcelArea, parent = alreszl)
     newXMLNode("kataszteriJovedelem", cadastrInc, parent = alreszl)
     hatarozat <- newXMLNode("bejegyzoHatarozat", parent = alreszl)
