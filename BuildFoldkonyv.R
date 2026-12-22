@@ -3,7 +3,9 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
 
     ## HRSZ extraction
     hrszs <- unique(fulldf[, "HRSZ", drop = TRUE])
-    parcelArea <- 3793
+    ## Area
+    parcelArea <- round(st_area(fulldf[1,"HRSZ"]))
+    ## Cadastre Income
     cadastrInc <- "11,19"
     ## Get landcover
     QualText <- fulldf[fulldf$HRSZ == hrszs[1] & fulldf$OBJ_FELS == "BF01", "FELIRAT", drop = TRUE]
