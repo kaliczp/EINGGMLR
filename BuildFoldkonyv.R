@@ -65,6 +65,7 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     qualityclass <- newXMLNode("minosegiOsztaly", parent = qualityclasses)
     newXMLNode("value", paste(qualclass, "osztály"), parent = qualityclass)
     newXMLNode("terulet", parcelArea, parent = qualityclasses)
+    newXMLNode("kataszteriJovedelem", cadastrInc, parent = qualityclasses)
 
     ## Owner
     tullap2 <- newXMLNode("tullap2Bejegyzesek", parent = ingatlanDTO)
