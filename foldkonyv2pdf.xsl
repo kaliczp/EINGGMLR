@@ -12,52 +12,84 @@
 
             <fo:page-sequence master-reference="A4">
                 <fo:flow flow-name="xsl-region-body">
-                    <fo:block font-size="16pt" font-weight="bold" text-align="center" space-after="1cm">
+                    <fo:block font-size="14pt" font-weight="bold" text-align="center" space-after="0.2cm">
                         FÖLDMÉRÉSI FÖLDKÖNYV
+                    </fo:block>
+
+                    <fo:block font-size="12pt" text-align="center" space-after="0.2cm">
+                      Ügyazonosító: FADATSZOLG
+                    </fo:block>
+
+                    <fo:block font-size="12pt" text-align="center">
+                      2026.12.24. 08:00:00
+                    </fo:block>
+
+		    <!-- Double line -->
+		    <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
+		    <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
+
+		    <fo:block font-size="12pt" font-weight="bold" text-align="center">
+                      Érintett ingatlan(ok)
                     </fo:block>
 
                     <!-- Ingatlan adatok -->
                     <xsl:for-each select="ingatlanok/ingatlanDTO">
-                      <fo:block font-weight="bold" space-before="0.5cm">Érintett ingatlan:
-		      </fo:block>
-                        <fo:table border="0.5pt solid black" width="100%" space-after="1cm">
-                            <fo:table-body>
-                                <fo:table-row>
-                                  <fo:table-cell>
-				    <fo:block>Település:
-				    </fo:block>
-				  </fo:table-cell>
-                                  <fo:table-cell>
-				    <fo:block>
-				      <xsl:value-of select="azonosito/telepules/value"/>
-				    </fo:block>
-				  </fo:table-cell>
-                                </fo:table-row>
-                                <fo:table-row>
-                                  <fo:table-cell>
-				    <fo:block>Helyrajzi szám:
-				    </fo:block>
-				  </fo:table-cell>
-                                  <fo:table-cell>
-				    <fo:block>
-				      <xsl:value-of select="azonosito/hrsz"/>
-				    </fo:block>
-				  </fo:table-cell>
-                                </fo:table-row>
-                            </fo:table-body>
-                        </fo:table>
+                      <fo:block font-weight="bold" space-before="0.5cm">Ingatlanok
+                      </fo:block>
+                         <fo:table table-layout="fixed" width="100%" border="0.5pt solid black" space-after="1cm">
+                           <fo:table-column column-width="40%"/>
+                           <fo:table-column column-width="20%"/>
+                           <fo:table-column column-width="20%"/>
+                           <fo:table-column column-width="20%"/>
+                           <fo:table-body>
+                             <fo:table-row>
+                               <fo:table-cell>
+                                 <fo:block>Település
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>Fekvés
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>HRSZ-tol
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>HRSZ-ig
+                                 </fo:block>
+                               </fo:table-cell>
+                             </fo:table-row>
+                             <fo:table-row>
+                               <fo:table-cell>
+                                 <fo:block>
+                                   <xsl:value-of select="azonosito/telepules/value"/>
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>
+                                   <xsl:value-of select="azonosito/fekves"/>
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>
+                                   <xsl:value-of select="azonosito/hrsz"/>
+                                 </fo:block>
+                               </fo:table-cell>
+                             </fo:table-row>
+                           </fo:table-body>
+                         </fo:table>
                     </xsl:for-each>
-
                     <!-- Tulajdonosi adatok -->
                     <fo:block font-weight="bold">Tulajdonjogi bejegyzések:
-		    </fo:block>
+                    </fo:block>
                     <xsl:for-each select="ingatlanok/ingatlanDTO/tullap2Bejegyzesek">
                         <fo:block space-before="0.3cm">
                           Sorszám:
-			  <xsl:value-of select="bejegyzesSorszam"/> - 
+                          <xsl:value-of select="bejegyzesSorszam"/> -
                           Tulajdonjog:
-			  <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
-			  <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
+                          <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
+                          <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
                         </fo:block>
                     </xsl:for-each>
                 </fo:flow>
