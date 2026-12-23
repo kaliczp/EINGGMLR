@@ -21,3 +21,5 @@
 # Földkönyv
 ## fop
 fop --help
+
+fop -xml Telkek/KaliczPéter.xml -xsl foldkonyv2pdf.xsl -pdf Telkek/KaliczPéter.pdf
