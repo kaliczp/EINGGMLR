@@ -80,6 +80,12 @@
                            </fo:table-body>
                          </fo:table>
                     </xsl:for-each>
+
+		    <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.5cm">
+		      1. <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
+		      <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/fekves"/>
+		    </fo:block>
+
                     <!-- Tulajdonosi adatok -->
                     <fo:block font-weight="bold">Tulajdonjogi bejegyzések:
                     </fo:block>
