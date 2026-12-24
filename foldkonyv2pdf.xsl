@@ -68,7 +68,14 @@
                                </fo:table-cell>
                                <fo:table-cell>
                                  <fo:block>
-                                   <xsl:value-of select="azonosito/fekves"/>
+                                   <xsl:choose>
+                                     <xsl:when test="azonosito/fekves = 'KULTERULET'">Külterület</xsl:when>
+                                     <xsl:when test="azonosito/fekves = 'BELTERULET'">Belterület</xsl:when>
+                                     <xsl:when test="azonosito/fekves = 'ZARTKERT'">Zártkert</xsl:when>
+                                     <xsl:otherwise>
+                                       <xsl:value-of select="azonosito/fekves"/>
+                                     </xsl:otherwise>
+                                   </xsl:choose>
                                  </fo:block>
                                </fo:table-cell>
                                <fo:table-cell>
