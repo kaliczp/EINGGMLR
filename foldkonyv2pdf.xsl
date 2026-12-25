@@ -113,6 +113,10 @@
                       a) Földrészletek
                     </fo:block>
 
+                    <fo:block font-size="12pt" space-after="0.5cm">
+                      HRSZ:
+                    </fo:block>
+
                     <!-- Tulajdonosi adatok -->
                     <fo:block font-weight="bold">Tulajdonjogi bejegyzések:
                     </fo:block>
