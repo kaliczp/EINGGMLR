@@ -24,11 +24,11 @@
                       2026.12.24. 08:00:00
                     </fo:block>
 
-		    <!-- Double line -->
-		    <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
-		    <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
+                    <!-- Double line -->
+                    <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
+                    <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
 
-		    <fo:block font-size="12pt" font-weight="bold" text-align="center">
+                    <fo:block font-size="12pt" font-weight="bold" text-align="center">
                       Érintett ingatlan(ok)
                     </fo:block>
 
@@ -88,17 +88,18 @@
                          </fo:table>
                     </xsl:for-each>
 
-		    <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.3cm">
-		      1. <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
-		      <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/fekves"/>
-		    </fo:block>
+                    <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.3cm">
+                      1.
+                      <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
+                      <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/fekves"/>
+                    </fo:block>
 
-		    <!-- Szimpla vonal -->
-		    <fo:block border-bottom="0.5pt solid black" margin-top="0.5cm" margin-bottom="0.3cm"/>
+                    <!-- Szimpla vonal -->
+                    <fo:block border-bottom="0.5pt solid black" margin-top="0.5cm" margin-bottom="0.3cm"/>
 
-		    <fo:block font-size="12pt" font-weight="bold" space-after="0.5cm">
-		      a) Földrészletek
-		    </fo:block>
+                    <fo:block font-size="12pt" font-weight="bold" space-after="0.5cm">
+                      a) Földrészletek
+                    </fo:block>
 
                     <!-- Tulajdonosi adatok -->
                     <fo:block font-weight="bold">Tulajdonjogi bejegyzések:
