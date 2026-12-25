@@ -2,6 +2,21 @@
 <xsl:stylesheet version="1.0"
       xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
       xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <!-- Template for process Fekves -->
+  <xsl:template name="formatFekves">
+    <xsl:param name="ertek"/>
+    <xsl:choose>
+      <xsl:when test="$ertek = 'KULTERULET'">Külterület
+      </xsl:when>
+      <xsl:when test="$ertek = 'BELTERULET'">Belterület
+      </xsl:when>
+      <xsl:when test="$ertek = 'ZARTKERT'">Zártkert
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="$ertek"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
   <xsl:template match="/">
     <fo:root>
       <fo:layout-master-set>
@@ -68,14 +83,9 @@
                                </fo:table-cell>
                                <fo:table-cell>
                                  <fo:block>
-                                   <xsl:choose>
-                                     <xsl:when test="azonosito/fekves = 'KULTERULET'">Külterület</xsl:when>
-                                     <xsl:when test="azonosito/fekves = 'BELTERULET'">Belterület</xsl:when>
-                                     <xsl:when test="azonosito/fekves = 'ZARTKERT'">Zártkert</xsl:when>
-                                     <xsl:otherwise>
-                                       <xsl:value-of select="azonosito/fekves"/>
-                                     </xsl:otherwise>
-                                   </xsl:choose>
+                                   <xsl:call-template name="formatFekves">
+                                     <xsl:with-param name="ertek" select="azonosito/fekves"/>
+                                   </xsl:call-template>
                                  </fo:block>
                                </fo:table-cell>
                                <fo:table-cell>
@@ -91,7 +101,9 @@
                     <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.3cm">
                       1.
                       <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
-                      <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/fekves"/>
+                      <xsl:call-template name="formatFekves">
+                        <xsl:with-param name="ertek" select="ingatlanok/ingatlanDTO/azonosito/fekves"/>
+                      </xsl:call-template>
                     </fo:block>
 
                     <!-- Szimpla vonal -->
