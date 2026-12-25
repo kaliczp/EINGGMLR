@@ -122,9 +122,12 @@
                     </fo:block>
                     <xsl:for-each select="ingatlanok/ingatlanDTO/tullap2Bejegyzesek">
                         <fo:block space-before="0.3cm">
-                          Sorszám:
+                          Bejegyzés sorszáma:
                           <xsl:value-of select="bejegyzesSorszam"/> -
-                          Tulajdonjog:
+                          Jogosult adatai:
+                          Név:
+                          <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1)"/>
+                          Születési név:
                           <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
                           <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
                         </fo:block>
