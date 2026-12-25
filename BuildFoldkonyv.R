@@ -31,7 +31,12 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
                newXMLNode("globalId", TelepulesId),
                parent = azonosito)
 
-    newXMLNode("fekves", "KULTERULET", parent = azonosito)
+    ## Rural or not
+    if(fulldf[1,"OBJ_FELS", drop = TRUE] == "BD02") {
+        newXMLNode("fekves", "KULTERULET", parent = azonosito)
+    } else {
+        newXMLNode("fekves", "BELTERULET", parent = azonosito)
+    }
     newXMLNode("hrsz", akthrsz, parent = azonosito)
 
     ingatlantype <- newXMLNode("ingatlanTipus", parent = ingatlanDTO)
