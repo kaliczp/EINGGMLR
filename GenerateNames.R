@@ -10,8 +10,11 @@ Veznev_df <- as.data.frame(read_excel("Nevek/abb23fee88bca655a7148ed448b50298bb0
 names(Veznev_df) <- c("CsaládiNév", "Előfordulás")
 
 generateNames <- function(length = 1, FamilyNames = Veznev_df) {
-    Family <- sample(Veznev_df$CsaládiNév, length,
-                     replace = TRUE,
-                     prob = FamilyNames$Előfordulás)
+    FamilyUp <- sample(FamilyNames$CsaládiNév, length,
+                       replace = TRUE,
+                       prob = FamilyNames$Előfordulás)
+    Family <- paste(substring(FamilyUp, 1, 1),
+                    tolower(substring(FamilyUp, 2)),
+                    sep = "")
     data.frame(Family)
 }
