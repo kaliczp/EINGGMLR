@@ -22,4 +22,4 @@
 ## fop
 fop --help
 
-fop -xml Telkek/KaliczPéter.xml -xsl foldkonyv2pdf.xsl -pdf Telkek/KaliczPéter.pdf
+fop -c fop.xconf -xml Telkek/KaliczPéter.xml -xsl foldkonyv2pdf.xsl -pdf Telkek/KaliczPéter.pdf

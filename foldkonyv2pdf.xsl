@@ -18,7 +18,7 @@
     </xsl:choose>
   </xsl:template>
   <xsl:template match="/">
-    <fo:root>
+    <fo:root font-family="DejaVu Sans">
       <fo:layout-master-set>
                 <fo:simple-page-master master-name="A4" page-height="29.7cm" page-width="21cm" margin="2cm">
                     <fo:region-body/>
@@ -143,7 +143,7 @@
                           </fo:table-row>
                           <fo:table-row>
                             <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
-                              <fo:block>Bejegyzó határozat:
+                              <fo:block>Bejegyző határozat:
                               </fo:block>
                             </fo:table-cell>
                             <fo:table-cell border="1pt solid black">
