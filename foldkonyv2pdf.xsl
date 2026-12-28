@@ -147,13 +147,37 @@
                                 Jogosult adatai:
                               </fo:block>
                             </fo:table-cell>
-                            <fo:table-cell>
+                            <fo:table-cell border="1pt solid black">
                               <fo:block>
                                 Név:
-                                <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1)"/>
+                                <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1,',')"/>
                                 Születési név:
-                                <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
-                                <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
+                                <xsl:value-of select="concat(jogosult/adat/szuletesiCsaladnev,
+                                                      ' ',
+                                                      jogosult/adat/szuletesiUtonev1,
+                                                      ',')"/>
+                                Születési év:
+                                <xsl:value-of select="jogosult/adat/szuletesiEv"/>
+                                , Anyja neve:
+                                <xsl:value-of select="concat(jogosult/adat/anyjaSzuletesiCsaladnev,
+                                                      ' ',
+                                                      jogosult/adat/anyjaSzuletesiUtonev1)"/>
+                              </fo:block>
+                            </fo:table-cell>
+                          </fo:table-row>
+                          <fo:table-row>
+                            <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
+                              <fo:block>
+                                Jogosult címe:
+                              </fo:block>
+                            </fo:table-cell>
+                            <fo:table-cell>
+                              <fo:block>
+                                <xsl:value-of select="concat(jogosult/adat/allandoLakcim/iranyitoszam,
+                                                      ' ',
+                                                      jogosult/adat/allandoLakcim/telepules,',',
+                                                      jogosult/adat/allandoLakcim/kozteruletNev
+                                                      )"/>
                               </fo:block>
                             </fo:table-cell>
                           </fo:table-row>
