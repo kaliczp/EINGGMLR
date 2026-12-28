@@ -118,19 +118,47 @@
                     </fo:block>
 
                     <!-- Tulajdonosi adatok -->
-                    <fo:block font-weight="bold">Tulajdonjogi bejegyzések:
-                    </fo:block>
-                    <xsl:for-each select="ingatlanok/ingatlanDTO/tullap2Bejegyzesek">
-                        <fo:block space-before="0.3cm">
-                          Bejegyzés sorszáma:
-                          <xsl:value-of select="bejegyzesSorszam"/> -
-                          Jogosult adatai:
-                          Név:
-                          <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1)"/>
-                          Születési név:
-                          <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
-                          <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
-                        </fo:block>
+                    <xsl:for-each select="/ingatlanok/ingatlanDTO/tullap2Bejegyzesek">
+                      <fo:table table-layout="fixed" width="100%" border="0.5pt solid black" space-after="0.5cm">
+                        <fo:table-column column-width="33%"/>
+                        <fo:table-column column-width="67%"/>
+                        <fo:table-body>
+                          <!-- Head with one column -->
+                          <fo:table-row background-color="#e0e0e0">
+                             <fo:table-cell number-columns-spanned="2" border="0.5pt solid black">
+                               <fo:block text-align="left">Tulajdoni lap II. rész
+                               </fo:block>
+                             </fo:table-cell>
+                          </fo:table-row>
+                          <fo:table-row>
+                            <fo:table-cell background-color="#e0e0e0">
+                              <fo:block>Bejegyzés sorszáma:
+                              </fo:block>
+                            </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>
+                                   <xsl:value-of select="bejegyzesSorszam"/>
+                                 </fo:block>
+                               </fo:table-cell>
+                          </fo:table-row>
+                          <fo:table-row>
+                            <fo:table-cell background-color="#e0e0e0">
+                              <fo:block>
+                                Jogosult adatai:
+                              </fo:block>
+                            </fo:table-cell>
+                            <fo:table-cell>
+                              <fo:block>
+                                Név:
+                                <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1)"/>
+                                Születési név:
+                                <xsl:value-of select="jogosult/adat/szuletesiCsaladnev"/>
+                                <xsl:value-of select="jogosult/adat/szuletesiUtonev1"/>
+                              </fo:block>
+                            </fo:table-cell>
+                          </fo:table-row>
+                        </fo:table-body>
+                      </fo:table>
                     </xsl:for-each>
                 </fo:flow>
             </fo:page-sequence>
