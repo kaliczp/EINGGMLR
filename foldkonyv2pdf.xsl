@@ -177,10 +177,10 @@
                                 <xsl:value-of select="concat(jogosult/adat/szuletesiCsaladnev,
                                                       ' ',
                                                       jogosult/adat/szuletesiUtonev1,
-                                                      ',')"/>
+                                                      ', ')"/>
                                 Születési év:
-                                <xsl:value-of select="jogosult/adat/szuletesiEv"/>
-                                , Anyja neve:
+                                <xsl:value-of select="concat(jogosult/adat/szuletesiEv, ', ')"/>
+                                Anyja neve:
                                 <xsl:value-of select="concat(jogosult/adat/anyjaSzuletesiCsaladnev,
                                                       ' ',
                                                       jogosult/adat/anyjaSzuletesiUtonev1)"/>
@@ -197,7 +197,7 @@
                               <fo:block>
                                 <xsl:value-of select="concat(jogosult/adat/allandoLakcim/iranyitoszam,
                                                       ' ',
-                                                      jogosult/adat/allandoLakcim/telepules,',',
+                                                      jogosult/adat/allandoLakcim/telepules,', ',
                                                       jogosult/adat/allandoLakcim/kozteruletNev
                                                       )"/>
                               </fo:block>
