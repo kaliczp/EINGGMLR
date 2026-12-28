@@ -11,6 +11,7 @@ MeasureLine <- FALSE
 source("Common.R")
 source("BuildNew.R")
 source("BuildFoldkonyv.R")
+source("GenerateNames.R")
 
 seedvalue <- 1
 
