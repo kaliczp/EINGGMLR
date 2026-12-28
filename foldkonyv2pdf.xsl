@@ -135,11 +135,11 @@
                               <fo:block>Bejegyzés sorszáma:
                               </fo:block>
                             </fo:table-cell>
-                               <fo:table-cell>
-                                 <fo:block>
-                                   <xsl:value-of select="bejegyzesSorszam"/>
-                                 </fo:block>
-                               </fo:table-cell>
+                            <fo:table-cell border="1pt solid black">
+                              <fo:block>
+                                <xsl:value-of select="bejegyzesSorszam"/>
+                              </fo:block>
+                            </fo:table-cell>
                           </fo:table-row>
                           <fo:table-row>
                             <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
