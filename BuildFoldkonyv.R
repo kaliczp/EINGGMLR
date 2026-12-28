@@ -1,4 +1,4 @@
-BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
+BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201, Names = NULL) {
     require(XML)
 
     ## HRSZ extraction
@@ -14,6 +14,10 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     muvagName <- MuvagLookup[muvagIndex, "Name"]
     ## Quality class
     qualclass <- muvagChar[2]
+    ## Names
+    if(is.null(Names)) {
+        Names <- generateNames(length(hrszs))
+    }
 
     ## Document root
     doc <- newXMLDoc()
@@ -105,7 +109,7 @@ BuildFoldkonyv <- function(fulldf, file = NULL, TelepulesId = 1201) {
     jogosult <- newXMLNode("jogosult", parent = tullap2)
     newXMLNode("type", "TERMESZETES_SZEMELY", parent = jogosult)
     adat <- newXMLNode("adat", parent = jogosult)
-    aktName <- c("Kis", "István")
+    aktName <- unlist(Names[1,])
     newXMLNode("szuletesiCsaladnev", aktName[1], parent = adat)
     newXMLNode("szuletesiUtonev1",  aktName[2], parent = adat)
     newXMLNode("viseltCsaladnev",  aktName[1], parent = adat)
