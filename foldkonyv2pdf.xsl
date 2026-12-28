@@ -124,14 +124,14 @@
                         <fo:table-column column-width="67%"/>
                         <fo:table-body>
                           <!-- Head with one column -->
-                          <fo:table-row background-color="#e0e0e0">
+                          <fo:table-row background-color="#f0f0f0">
                              <fo:table-cell number-columns-spanned="2" border="1pt solid black">
                                <fo:block text-align="left">Tulajdoni lap II. rész
                                </fo:block>
                              </fo:table-cell>
                           </fo:table-row>
                           <fo:table-row>
-                            <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                               <fo:block>Bejegyzés sorszáma:
                               </fo:block>
                             </fo:table-cell>
@@ -142,7 +142,18 @@
                             </fo:table-cell>
                           </fo:table-row>
                           <fo:table-row>
-                            <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
+                              <fo:block>Bejegyzó határozat:
+                              </fo:block>
+                            </fo:table-cell>
+                            <fo:table-cell border="1pt solid black">
+                              <fo:block>
+                                <xsl:value-of select="bejegyzesSzovegesTartalmaBejegyzoHatarozat"/>
+                              </fo:block>
+                            </fo:table-cell>
+                          </fo:table-row>
+                          <fo:table-row>
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                               <fo:block>Megnevezés
                               </fo:block>
                             </fo:table-cell>
@@ -153,7 +164,7 @@
                             </fo:table-cell>
                           </fo:table-row>
                           <fo:table-row>
-                            <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                               <fo:block>
                                 Jogosult adatai:
                               </fo:block>
@@ -177,7 +188,7 @@
                             </fo:table-cell>
                           </fo:table-row>
                           <fo:table-row>
-                            <fo:table-cell background-color="#e0e0e0" border="1pt solid black">
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                               <fo:block>
                                 Jogosult címe:
                               </fo:block>
