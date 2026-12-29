@@ -116,12 +116,86 @@
 
                     <!-- Processing of each ingatlan DTO -->
                     <xsl:for-each select="ingatlanok/ingatlanDTO">
-                      <!-- 1. Ingatlan azonosító blokkja -->
-                      <fo:block font-weight="bold" font-size="12pt" space-after="0.5cm">
-                        Helyrajzi szám: <xsl:value-of select="azonosito/hrsz"/>
-                      </fo:block>
+                      <!-- Property identification -->
+                         <fo:table table-layout="fixed" width="100%" border="1pt solid black" space-after="1cm">
+                           <fo:table-column column-width="10%"/>
+                           <fo:table-column column-width="18%"/>
+			   <fo:table-column column-width="28%"/>
+			   <fo:table-column column-width="8%"/>
+			   <fo:table-column column-width="8%"/>
+			   <fo:table-column column-width="20%"/>
+			   <fo:table-column column-width="8%"/>
+                           <fo:table-body>
+                             <fo:table-row background-color="#f0f0f0">
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>HRSZ
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell number-columns-spanned="6" border="1pt solid black">
+                                 <fo:block>
+				   <xsl:value-of select="azonosito/telepules/value"/>
+				   <xsl:text>, </xsl:text>
+                                   <xsl:call-template name="formatFekves">
+                                     <xsl:with-param name="ertek" select="azonosito/fekves"/>
+                                   </xsl:call-template>
+				   <xsl:text>, </xsl:text>
+                                   <xsl:value-of select="azonosito/hrsz"/>
+                                 </fo:block>
+                               </fo:table-cell>
+                             </fo:table-row>
+                             <fo:table-row background-color="#f0f0f0">
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+				   Cím
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell number-columns-spanned="6" border="1pt solid black">
+                                 <fo:block>
+                                   -
+                                 </fo:block>
+                               </fo:table-cell>
+                             </fo:table-row>
+                             <fo:table-row background-color="#f0f0f0">
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+				   Jel
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+                                   Művelési ág
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+                                   Kivett megnevezés
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+                                   Min.
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+                                   FMT
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell border="1pt solid black">
+                                 <fo:block>
+                                   Terület (m2)
+                                 </fo:block>
+                               </fo:table-cell>
+                               <fo:table-cell>
+                                 <fo:block>
+                                   AK
+                                 </fo:block>
+                               </fo:table-cell>
+                             </fo:table-row>
+                           </fo:table-body>
+                         </fo:table>
 
-                    <!-- Tulajdonosi adatok -->
+                    <!-- Ower data -->
                     <xsl:for-each select="tullap2Bejegyzesek">
                       <fo:table table-layout="fixed" width="100%" border="1pt solid black" space-after="0.5cm">
                         <fo:table-column column-width="33%"/>
