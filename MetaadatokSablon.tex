@@ -1,0 +1,102 @@
+\documentclass[a4paper,10pt]{article}
+
+% Setup LaTeX environment for Hungarian
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[magyar]{babel}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% Changing data fields
+
+\newcommand{\Telepules}{Kunhegyes}
+\newcommand{\Fekves}{Belterület}
+\newcommand{\HRSZtol}{2}
+\newcommand{\HRSZig}{1588}
+
+\newcommand{\EredetiJogszabaly}{113/1957 (T.13.) ÁFTH sz. utasítás}
+\newcommand{\EredetiVetuletrendszer}{Sztereografikus vetületi rendszer (SZT)}
+\newcommand{\EredetiMeretarany}{M=1:2880}
+\newcommand{\Adattipus}{vektoros}
+\newcommand{\SzolgaltatasiFormatum}{GML}
+\newcommand{\EloallitasModszere}{digitális átalakítás EOTR-be transzformálással}
+\newcommand{\AdatkEov}{Egységes Országos Vetület (EOV)}
+\newcommand{\NyilvantartasiEgyezes}{Forgalomba helyezett}
+\newcommand{\ForgalombaAdasEve}{2005}
+\newcommand{\FelhasznalasiKorlatozas}{Nincs}
+\newcommand{\HozzaferesFeltetelei}{Díjfizetés ellenében}
+\newcommand{\AdatallomanyNyelve}{Magyar}
+
+\newcommand{\MinY}{452818}
+\newcommand{\MinX}{256350}
+\newcommand{\MaxY}{477419}
+\newcommand{\MaxX}{271261}
+
+\newcommand{\Kulcsszavak}{Ingatlan-nyilvántartási térkép}
+\newcommand{\AdatszolgaltatoNeve}{Soproni Egyetem, Geomatikai és Kultúrmérnöki Intézet}
+\newcommand{\AdatszolgaltatoCime}{Magyarország 9400 Sopron, Bajcsy-Zs. utca. 4.}
+\newcommand{\AdatszolgaltatoEmail}{kalicz.peter@uni-sopron.hu}
+
+\input{aktadat.tex}
+
+% --------------------------------------------------------------------
+% Tabular environment
+% --------------------------------------------------------------------
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{0.48\textwidth}}
+\newcolumntype{V}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\MetaSor}[2]{#1 & #2\\}
+\newcommand{\AlSor}[2]{\hspace*{1.5em}#1 & #2\\}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\large METAADATOK}
+\end{center}
+\vspace{1.0em}
+
+\begin{tabularx}{\textwidth}{@{}L V@{}}
+\MetaSor{Adatkészlet elnevezése}{}
+\AlSor{Település}{\Telepules}
+\AlSor{Fekvés}{\Fekves}
+\AlSor{HRSZ -tól}{\HRSZtol}
+\AlSor{HRSZ -ig}{\HRSZig}
+
+\noalign{\vspace{0.45em}}
+\MetaSor{Eredeti adatkészlet előállítása során alkalmazott\\ jogszabály}{\EredetiJogszabaly}
+\MetaSor{Eredeti adatforrás vetületi rendszere}{\EredetiVetuletrendszer}
+\MetaSor{Eredeti adatforrás méretaránya}{\EredetiMeretarany}
+\MetaSor{Adattípus}{\Adattipus}
+\MetaSor{Szolgáltatási formátum}{\SzolgaltatasiFormatum}
+\MetaSor{Adatkészlet előállításának módszere}{\EloallitasModszere}
+\MetaSor{Adatkészlet vetületi rendszere}{\AdatkEov}
+\MetaSor{Digitális adatkészlet egyezősége az ingatlan-\\nyilvántartással}{\NyilvantartasiEgyezes}
+\MetaSor{Forgalomba adás éve}{\ForgalombaAdasEve}
+\MetaSor{Felhasználási korlátozások}{\FelhasznalasiKorlatozas}
+\MetaSor{Hozzáférés és használat feltételei}{\HozzaferesFeltetelei}
+\MetaSor{Adatállomány nyelve}{\AdatallomanyNyelve}
+
+\noalign{\vspace{0.45em}}
+\MetaSor{Kiterjedés}{}
+\AlSor{MIN\_Y}{\MinY}
+\AlSor{MIN\_X}{\MinX}
+\AlSor{MAX\_Y}{\MaxY}
+\AlSor{MAX\_X}{\MaxX}
+
+\noalign{\vspace{0.45em}}
+\MetaSor{Kulcsszavak}{\Kulcsszavak}
+\MetaSor{Adatszolgáltató neve}{\AdatszolgaltatoNeve}
+\MetaSor{Adatszolgáltató címe}{\AdatszolgaltatoCime}
+\MetaSor{Adatszolgáltató internetes elérhetősége}{\AdatszolgaltatoEmail}
+\end{tabularx}
+
+\end{document}
