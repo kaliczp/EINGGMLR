@@ -17,16 +17,46 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+
   <xsl:template match="/">
     <fo:root font-family="DejaVu Sans">
-      <fo:layout-master-set>
-                <fo:simple-page-master master-name="A4" page-height="29.7cm" page-width="21cm" margin="2cm">
-                    <fo:region-body/>
-                </fo:simple-page-master>
-            </fo:layout-master-set>
 
-            <fo:page-sequence master-reference="A4">
-                <fo:flow flow-name="xsl-region-body">
+      <fo:layout-master-set>
+        <fo:simple-page-master master-name="A4"
+                               page-height="29.7cm"
+                               page-width="21cm"
+                               margin-top="2cm"
+                               margin-bottom="2cm"
+                               margin-left="2cm"
+                               margin-right="2cm">
+          <!-- Regions declaration -->
+          <fo:region-body margin-top="1.5cm" margin-bottom="1cm"/>
+          <fo:region-before extent="1.5cm"/>
+        </fo:simple-page-master>
+      </fo:layout-master-set>
+
+      <fo:page-sequence master-reference="A4">
+              <!-- Header definition -->
+              <fo:static-content flow-name="xsl-region-before">
+                <fo:table table-layout="fixed" width="100%">
+                  <fo:table-column column-width="50%"/>
+                  <fo:table-column column-width="50%"/>
+                  <fo:table-body>
+                    <fo:table-row>
+                      <fo:table-cell>
+                        <fo:block>Soproni Egyetem, EMK, GKI</fo:block>
+                      </fo:table-cell>
+                      <fo:table-cell text-align="right">
+                        <fo:block>
+                            <fo:page-number/> / <fo:page-number-citation-last ref-id="vege"/>
+                        </fo:block>
+                      </fo:table-cell>
+                    </fo:table-row>
+                  </fo:table-body>
+                </fo:table>
+              </fo:static-content>
+
+              <fo:flow flow-name="xsl-region-body">
                     <fo:block font-size="14pt" font-weight="bold" text-align="center" space-after="0.2cm">
                         FÖLDMÉRÉSI FÖLDKÖNYV
                     </fo:block>
