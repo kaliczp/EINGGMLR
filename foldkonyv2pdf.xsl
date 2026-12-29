@@ -113,12 +113,15 @@
                       a) Földrészletek
                     </fo:block>
 
-                    <fo:block font-size="12pt" space-after="0.5cm">
-                      HRSZ:
-                    </fo:block>
+                    <!-- Processing of each ingatlan DTO -->
+                    <xsl:for-each select="ingatlanok/ingatlanDTO">
+                      <!-- 1. Ingatlan azonosító blokkja -->
+                      <fo:block font-weight="bold" font-size="12pt" space-after="0.5cm">
+                        Helyrajzi szám: <xsl:value-of select="azonosito/hrsz"/>
+                      </fo:block>
 
                     <!-- Tulajdonosi adatok -->
-                    <xsl:for-each select="/ingatlanok/ingatlanDTO/tullap2Bejegyzesek">
+                    <xsl:for-each select="tullap2Bejegyzesek">
                       <fo:table table-layout="fixed" width="100%" border="1pt solid black" space-after="0.5cm">
                         <fo:table-column column-width="33%"/>
                         <fo:table-column column-width="67%"/>
@@ -217,6 +220,8 @@
                         </fo:table-body>
                       </fo:table>
                     </xsl:for-each>
+                    <fo:block break-after="page"/>
+                  </xsl:for-each>
                 </fo:flow>
             </fo:page-sequence>
      </fo:root>
