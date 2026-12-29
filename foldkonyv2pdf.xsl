@@ -47,10 +47,10 @@
                       Érintett ingatlan(ok)
                     </fo:block>
 
+                    <fo:block font-weight="bold" space-before="0.5cm">Ingatlanok
+                    </fo:block>
+
                     <!-- Ingatlan adatok -->
-                    <xsl:for-each select="ingatlanok/ingatlanDTO">
-                      <fo:block font-weight="bold" space-before="0.5cm">Ingatlanok
-                      </fo:block>
                          <fo:table table-layout="fixed" width="100%" border="0.5pt solid black" space-after="1cm">
                            <fo:table-column column-width="40%"/>
                            <fo:table-column column-width="20%"/>
@@ -75,6 +75,7 @@
                                  </fo:block>
                                </fo:table-cell>
                              </fo:table-row>
+			     <xsl:for-each select="ingatlanok/ingatlanDTO">
                              <fo:table-row>
                                <fo:table-cell>
                                  <fo:block>
@@ -94,9 +95,9 @@
                                  </fo:block>
                                </fo:table-cell>
                              </fo:table-row>
+			     </xsl:for-each>
                            </fo:table-body>
                          </fo:table>
-                    </xsl:for-each>
 
                     <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.3cm">
                       1.
