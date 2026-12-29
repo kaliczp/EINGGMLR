@@ -165,6 +165,17 @@
                           </fo:table-row>
                           <fo:table-row>
                             <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
+                              <fo:block>Bejegyzés adatai
+                              </fo:block>
+                            </fo:table-cell>
+                            <fo:table-cell border="1pt solid black">
+                              <fo:block>
+                                <xsl:value-of select="bejegyzesSzovegesTartalmaKiegeszitoadatok"/>
+                              </fo:block>
+                            </fo:table-cell>
+                          </fo:table-row>
+                          <fo:table-row>
+                            <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                               <fo:block>
                                 Jogosult adatai:
                               </fo:block>
