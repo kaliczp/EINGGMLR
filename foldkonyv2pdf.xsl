@@ -23,20 +23,33 @@
     <fo:root font-family="DejaVu Sans">
 
       <fo:layout-master-set>
-        <fo:simple-page-master master-name="A4"
+        <!-- First page -->
+        <fo:simple-page-master master-name="first-page"
                                page-height="29.7cm"
                                page-width="21cm"
-                               margin-top="2cm"
-                               margin-bottom="2cm"
-                               margin-left="2cm"
-                               margin-right="2cm">
-          <!-- Regions declaration -->
-          <fo:region-body margin-top="1.5cm" margin-bottom="1cm"/>
+                               margin="2cm">
+          <fo:region-body margin-top="3.5cm"/>
+          <fo:region-before extent="3cm"/>
+        </fo:simple-page-master>
+        <!-- Other pages -->
+        <fo:simple-page-master master-name="other-pages"
+                               page-height="29.7cm"
+                               page-width="21cm"
+                               margin="2cm">
+          <fo:region-body margin-top="2cm"/>
           <fo:region-before extent="1.5cm"/>
         </fo:simple-page-master>
+
+        <!-- Pages order -->
+        <fo:page-sequence-master master-name="document-stream">
+          <fo:repeatable-page-master-alternatives>
+            <fo:conditional-page-master-reference master-reference="first-page" page-position="first"/>
+            <fo:conditional-page-master-reference master-reference="other-pages" page-position="rest"/>
+          </fo:repeatable-page-master-alternatives>
+        </fo:page-sequence-master>
       </fo:layout-master-set>
 
-      <fo:page-sequence master-reference="A4">
+      <fo:page-sequence master-reference="document-stream">
         <!-- Header definition -->
         <fo:static-content flow-name="xsl-region-before">
           <fo:table table-layout="fixed" width="100%">
@@ -45,8 +58,7 @@
             <fo:table-body>
               <fo:table-row>
                 <fo:table-cell>
-                  <fo:block>Soproni Egyetem, EMK, GKI
-                  </fo:block>
+                  <fo:retrieve-marker retrieve-class-name="header-info"/>
                 </fo:table-cell>
                 <fo:table-cell text-align="right">
                   <fo:block font-size="10pt">
@@ -64,7 +76,15 @@
           <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
         </fo:static-content>
 
+
         <fo:flow flow-name="xsl-region-body">
+          <fo:marker marker-class-name="header-info">
+            <fo:block font-size="12pt" font-weight="bold">
+              Soproni Egyetem, Erdőmérnök Kar, Geomatikai és Kultúrmérnöki Intézet
+            </fo:block>
+          </fo:marker>
+
+          <!-- Start content -->
           <fo:block font-size="14pt" font-weight="bold" text-align="center" space-after="0.2cm">
             FÖLDMÉRÉSI FÖLDKÖNYV
           </fo:block>
@@ -137,7 +157,13 @@
             </fo:table-body>
           </fo:table>
 
-          <fo:block break-before="page" font-size="14pt" font-weight="bold" space-after="0.3cm">
+          <fo:block break-before="page">
+            <fo:marker marker-class-name="header-info">
+              <fo:block>SOE EMK GKI
+              </fo:block>
+            </fo:marker>
+          </fo:block>
+          <fo:block>
             1.
             <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
             <xsl:call-template name="formatFekves">
@@ -335,7 +361,12 @@
                 </fo:table-body>
               </fo:table>
             </xsl:for-each>
-            <fo:block break-after="page"/>
+            <!--
+                <fo:block break-after="page">
+                 <fo:marker marker-class-name="header-info">
+                 SOE EMK GKI
+                 </fo:marker>
+                 </fo:block> -->
           </xsl:for-each>
           <fo:block id="vege"/>
         </fo:flow>
