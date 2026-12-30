@@ -50,6 +50,8 @@
                 </fo:table-cell>
                 <fo:table-cell text-align="right">
                   <fo:block>
+                    <xsl:text>Oldal
+                    </xsl:text>
                     <fo:page-number/> /
 		    <fo:page-number-citation-last ref-id="vege"/>
                   </fo:block>
