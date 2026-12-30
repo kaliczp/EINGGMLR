@@ -28,16 +28,18 @@
                                page-height="29.7cm"
                                page-width="21cm"
                                margin="2cm">
-          <fo:region-body margin-top="3.5cm"/>
+          <fo:region-body margin-top="3.5cm" margin-bottom="1cm"/>
           <fo:region-before extent="3cm"/>
+          <fo:region-after extent="0.8cm"/>
         </fo:simple-page-master>
         <!-- Other pages -->
         <fo:simple-page-master master-name="other-pages"
                                page-height="29.7cm"
                                page-width="21cm"
                                margin="2cm">
-          <fo:region-body margin-top="2cm"/>
+          <fo:region-body margin-top="2cm" margin-bottom="1cm"/>
           <fo:region-before extent="1.5cm"/>
+          <fo:region-after extent="0.8cm"/>
         </fo:simple-page-master>
 
         <!-- Pages order -->
@@ -74,6 +76,12 @@
           <!-- Double line -->
           <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
           <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
+        </fo:static-content>
+
+        <fo:static-content flow-name="xsl-region-after">
+          <fo:block text-align="center" font-size="8pt" margin-top="0.2cm">
+            Soproni Egyetem – Földmérési Földkönyv Rendszer – Belső felhasználásra
+          </fo:block>
         </fo:static-content>
 
 
