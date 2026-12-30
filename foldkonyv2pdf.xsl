@@ -40,8 +40,8 @@
         <!-- Header definition -->
         <fo:static-content flow-name="xsl-region-before">
           <fo:table table-layout="fixed" width="100%">
-            <fo:table-column column-width="50%"/>
-            <fo:table-column column-width="50%"/>
+            <fo:table-column column-width="70%"/>
+            <fo:table-column column-width="30%"/>
             <fo:table-body>
               <fo:table-row>
                 <fo:table-cell>
