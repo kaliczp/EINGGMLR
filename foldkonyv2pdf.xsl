@@ -258,7 +258,7 @@
                   </fo:table-cell>
                   <fo:table-cell border="1pt solid black">
                     <fo:block>
-                      Terület (m2)
+                      Terület (m²)
                     </fo:block>
                   </fo:table-cell>
                   <fo:table-cell>
