@@ -117,14 +117,15 @@
           </fo:block>
 
           <!-- Ingatlan adatok -->
-          <fo:table table-layout="fixed" width="100%" border="0.5pt solid black" space-after="1cm">
+          <fo:table table-layout="fixed" width="100%" space-before="0.5cm">
             <fo:table-column column-width="40%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-body>
-              <fo:table-row space-after="1cm">
-                <fo:table-cell>
+              <fo:table-row border-bottom="1pt solid black"
+			    border-top="1pt solid black">
+                <fo:table-cell space-after="0.5cm">
                   <fo:block>Település
                   </fo:block>
                 </fo:table-cell>
