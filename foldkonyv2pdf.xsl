@@ -49,7 +49,7 @@
                   </fo:block>
                 </fo:table-cell>
                 <fo:table-cell text-align="right">
-                  <fo:block>
+                  <fo:block font-size="10pt">
                     <xsl:text>Oldal
                     </xsl:text>
                     <fo:page-number/> /
