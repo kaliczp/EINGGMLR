@@ -59,6 +59,9 @@
               </fo:table-row>
             </fo:table-body>
           </fo:table>
+          <!-- Double line -->
+          <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
+          <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
         </fo:static-content>
 
         <fo:flow flow-name="xsl-region-body">
