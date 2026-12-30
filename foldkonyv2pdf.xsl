@@ -46,14 +46,14 @@
               <fo:table-row>
                 <fo:table-cell>
                   <fo:block>Soproni Egyetem, EMK, GKI
-		  </fo:block>
+                  </fo:block>
                 </fo:table-cell>
                 <fo:table-cell text-align="right">
                   <fo:block>
                     <xsl:text>Oldal
                     </xsl:text>
                     <fo:page-number/> /
-		    <fo:page-number-citation-last ref-id="vege"/>
+                    <fo:page-number-citation-last ref-id="vege"/>
                   </fo:block>
                 </fo:table-cell>
               </fo:table-row>
@@ -173,12 +173,12 @@
                     <fo:block>
                       <xsl:value-of select="azonosito/telepules/value"/>
                       <xsl:text>,
-		      </xsl:text>
+                      </xsl:text>
                       <xsl:call-template name="formatFekves">
                         <xsl:with-param name="ertek" select="azonosito/fekves"/>
                       </xsl:call-template>
                       <xsl:text>,
-		      </xsl:text>
+                      </xsl:text>
                       <xsl:value-of select="azonosito/hrsz"/>
                     </fo:block>
                   </fo:table-cell>
