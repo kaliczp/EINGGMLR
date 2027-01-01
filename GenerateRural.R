@@ -15,6 +15,9 @@ source("GenerateNames.R")
 
 seedvalue <- 1
 
+## Script generation before execution
+header <- "#!/bin/bash\n\n"
+cat(header, file = "Convert.sh", append = FALSE)
 for(studentnr in 1:nrow(students)){
     set.seed(seedvalue + studentnr)
     studpos <- studentnr + 10
@@ -174,5 +177,10 @@ for(studentnr in 1:nrow(students)){
 ### Export gml
     set.seed(seedvalue + studentnr)
     BuildNew(polmult.df, file = paste0(aktfilename, ".gml"), TelepulesId = students[studentnr, "Telep"])
-    BuildFoldkonyv(polmult.df, file = paste0(aktfilename, ".xml"))
+    xml_file <- paste0(aktfilename, ".xml")
+    BuildFoldkonyv(polmult.df, file = xml_file)
+    pdf_file <- paste0(aktfilename, ".pdf")
+    fopcommand <- sprintf("fop -c fop.xconf -xml %s -xsl foldkonyv2pdf.xsl -pdf %s\n", xml_file, pdf_file)
+    cat(fopcommand, file = "Convert.sh", append = TRUE)
 }
+system("chmod +x Convert.sh")
