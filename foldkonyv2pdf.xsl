@@ -393,12 +393,23 @@
                       <fo:block>
                         <!-- Decide person or institute -->
                         <xsl:choose>
-                          <xsl:when test="jogosult/type = 'TERMESZETES_SZEMELY'">
-                            <xsl:value-of select="concat(jogosult/adat/allandoLakcim/iranyitoszam,
-                                                  ' ',
-                                                  jogosult/adat/allandoLakcim/telepules,', ',
-                                                  jogosult/adat/allandoLakcim/kozteruletNev
-                                                  )"/>
+                          <xsl:when test="normalize-space(jogosult/type) = 'TERMESZETES_SZEMELY'">
+			    <!-- cim variable for quick search -->
+			    <xsl:variable name="cim" select="jogosult/adat/allandoLakcim"/>
+			    <xsl:value-of select="normalize-space($cim/iranyitoszam)"/>
+			    <xsl:text> </xsl:text>
+			    <xsl:value-of select="normalize-space($cim/telepules)"/>
+			    <xsl:text>, </xsl:text>
+			    <xsl:value-of select="normalize-space($cim/kozteruletNev)"/>
+			    <!-- Optional fields -->
+			    <xsl:if test="normalize-space($cim/kozteruletJelleg) != ''">
+			      <xsl:text> </xsl:text>
+			      <xsl:value-of select="normalize-space($cim/kozteruletJelleg)"/>
+			    </xsl:if>
+			    <xsl:if test="normalize-space($cim/hazszam) != ''">
+			      <xsl:text> </xsl:text>
+			      <xsl:value-of select="normalize-space($cim/hazszam)"/>
+			    </xsl:if>
                           </xsl:when>
                           <xsl:otherwise>
                             <xsl:value-of select="concat(jogosult/adat/szekhelyCim/iranyitoszam,
