@@ -361,7 +361,7 @@
                       <fo:block>
                         <!-- Decide person or institute -->
                         <xsl:choose>
-                          <xsl:when test="jogosult/type = 'TERMESZETES_SZEMELY'">
+                          <xsl:when test="normalize-space(jogosult/type) = 'TERMESZETES_SZEMELY'">
                             Név:
                             <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1,',')"/>
                             Születési név:
