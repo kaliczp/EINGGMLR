@@ -367,11 +367,23 @@
                     </fo:table-cell>
                     <fo:table-cell>
                       <fo:block>
-                        <xsl:value-of select="concat(jogosult/adat/allandoLakcim/iranyitoszam,
-                                              ' ',
-                                              jogosult/adat/allandoLakcim/telepules,', ',
-                                              jogosult/adat/allandoLakcim/kozteruletNev
-                                              )"/>
+                        <!-- Decide person or institute -->
+                        <xsl:choose>
+                          <xsl:when test="jogosult/type = 'TERMESZETES_SZEMELY'">
+                            <xsl:value-of select="concat(jogosult/adat/allandoLakcim/iranyitoszam,
+                                                  ' ',
+                                                  jogosult/adat/allandoLakcim/telepules,', ',
+                                                  jogosult/adat/allandoLakcim/kozteruletNev
+                                                  )"/>
+                          </xsl:when>
+                          <xsl:otherwise>
+                            <xsl:value-of select="concat(jogosult/adat/szekhelyCim/iranyitoszam,
+                                                  ' ',
+                                                  jogosult/adat/szekhelyCim/telepules,', ',
+                                                  jogosult/adat/szekhelyCim/kozteruletNev
+                                                  )"/>
+                          </xsl:otherwise>
+                        </xsl:choose>
                       </fo:block>
                     </fo:table-cell>
                   </fo:table-row>
