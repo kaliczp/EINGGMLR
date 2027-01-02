@@ -124,7 +124,7 @@
             <fo:table-column column-width="20%"/>
             <fo:table-body>
               <fo:table-row border-bottom="1pt solid black"
-			    border-top="1pt solid black">
+                            border-top="1pt solid black">
                 <fo:table-cell space-after="0.5cm">
                   <fo:block>Település
                   </fo:block>
@@ -335,22 +335,30 @@
                     </fo:table-cell>
                     <fo:table-cell border="1pt solid black">
                       <fo:block>
-                        Név:
-                        <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1,',')"/>
-                        Születési név:
-                        <xsl:value-of select="concat(jogosult/adat/szuletesiCsaladnev,
-                                              ' ',
-                                              jogosult/adat/szuletesiUtonev1,
-                                              ', ')"/>
-                        Születési év:
-                        <xsl:value-of select="concat(jogosult/adat/szuletesiEv, ', ')"/>
-                        Anyja neve:
-                        <xsl:value-of select="concat(jogosult/adat/anyjaSzuletesiCsaladnev,
-                                              ' ',
-                                              jogosult/adat/anyjaSzuletesiUtonev1)"/>
-                      </fo:block>
-                    </fo:table-cell>
-                  </fo:table-row>
+                        <!-- Decide person or institute -->
+                        <xsl:choose>
+                          <xsl:when test="jogosult/type = 'TERMESZETES_SZEMELY'">
+                            Név:
+                            <xsl:value-of select="concat(jogosult/adat/viseltCsaladnev, ' ', jogosult/adat/viseltUtonev1,',')"/>
+                            Születési név:
+                            <xsl:value-of select="concat(jogosult/adat/szuletesiCsaladnev,
+                                                  ' ',
+                                                  jogosult/adat/szuletesiUtonev1,
+                                                  ', ')"/>
+                            Születési év:
+                            <xsl:value-of select="concat(jogosult/adat/szuletesiEv, ', ')"/>
+                            Anyja neve:
+                            <xsl:value-of select="concat(jogosult/adat/anyjaSzuletesiCsaladnev,
+                                                  ' ',
+                                                  jogosult/adat/anyjaSzuletesiUtonev1)"/>
+                          </xsl:when>
+                          <xsl:otherwise>
+                            <xsl:value-of select="jogosult/adat/teljesMegnevezes"/>
+                          </xsl:otherwise>
+                        </xsl:choose>
+                    </fo:block>
+                  </fo:table-cell>
+                </fo:table-row>
                   <fo:table-row>
                     <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                       <fo:block>
