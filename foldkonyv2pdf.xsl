@@ -28,8 +28,12 @@
                                page-height="29.7cm"
                                page-width="21cm"
                                margin="2cm">
-          <fo:region-body margin-top="3.5cm" margin-bottom="1cm"/>
-          <fo:region-before extent="3cm"/>
+          <fo:region-body
+              margin-top="4.8cm"
+              margin-bottom="1cm"/>
+          <fo:region-before
+              region-name="first-before"
+              extent="4.8cm"/>
           <fo:region-after extent="0.8cm"/>
         </fo:simple-page-master>
         <!-- Other pages -->
@@ -38,7 +42,9 @@
                                page-width="21cm"
                                margin="2cm">
           <fo:region-body margin-top="2cm" margin-bottom="1cm"/>
-          <fo:region-before extent="1.5cm"/>
+          <fo:region-before
+              region-name="rest-before"
+              extent="1.5cm"/>
           <fo:region-after extent="0.8cm"/>
         </fo:simple-page-master>
 
@@ -53,29 +59,75 @@
 
       <fo:page-sequence master-reference="document-stream">
         <!-- Header definition -->
-        <fo:static-content flow-name="xsl-region-before">
+        <fo:static-content flow-name="first-before">
+
+          <fo:block font-size="12pt"
+                    font-weight="bold">
+            Soproni Egyetem, Erdőmérnöki Kar
+          </fo:block>
+          <fo:block font-size="12pt"
+                    font-weight="bold">
+            Geomatikai és Kultúrmérnöki Intézet
+          </fo:block>
+          <fo:block font-size="10pt"
+                    space-after="0.3cm">
+            9400 Sopron, Bajcsy-Zs. u. 4.
+          </fo:block>
+
+          <!-- Start content -->
+          <fo:block font-size="14pt"
+                    font-weight="bold"
+                    text-align="center"
+                    space-after="0.2cm">
+            FÖLDMÉRÉSI FÖLDKÖNYV
+          </fo:block>
+
+          <fo:block font-size="12pt"
+                    text-align="center"
+                    space-after="0.2cm">
+            Ügyazonosító: FADATSZOLG
+          </fo:block>
+
+          <fo:block font-size="12pt"
+                    text-align="center">
+            2026.12.24. 08:00:00
+          </fo:block>
+
+          <!-- Double line -->
+          <fo:block border-bottom="0.5pt solid black"
+                    margin-top="0.2cm"/>
+          <fo:block border-bottom="0.5pt solid black"
+                    margin-top="0.05cm"/>
+
+        </fo:static-content>
+
+        <fo:static-content flow-name="rest-before">
+
           <fo:table table-layout="fixed" width="100%">
             <fo:table-column column-width="70%"/>
             <fo:table-column column-width="30%"/>
+
             <fo:table-body>
               <fo:table-row>
                 <fo:table-cell>
-                  <fo:retrieve-marker retrieve-class-name="header-info"/>
+                  <fo:block font-size="12pt">
+                    SOE EMK GKI
+                  </fo:block>
                 </fo:table-cell>
+
                 <fo:table-cell text-align="right">
                   <fo:block font-size="10pt">
-                    <xsl:text>Oldal
-                    </xsl:text>
-                    <fo:page-number/> /
+                    Oldal <fo:page-number/> /
                     <fo:page-number-citation-last ref-id="vege"/>
                   </fo:block>
                 </fo:table-cell>
               </fo:table-row>
             </fo:table-body>
           </fo:table>
-          <!-- Double line -->
-          <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
-          <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
+          <fo:block border-bottom="0.5pt solid black"
+                    margin-top="0.2cm"/>
+          <fo:block border-bottom="0.5pt solid black"
+                    margin-top="0.05cm"/>
         </fo:static-content>
 
         <fo:static-content flow-name="xsl-region-after">
@@ -86,28 +138,6 @@
 
 
         <fo:flow flow-name="xsl-region-body">
-          <fo:marker marker-class-name="header-info">
-            <fo:block font-size="12pt" font-weight="bold">
-              Soproni Egyetem, Erdőmérnök Kar, Geomatikai és Kultúrmérnöki Intézet
-            </fo:block>
-          </fo:marker>
-
-          <!-- Start content -->
-          <fo:block font-size="14pt" font-weight="bold" text-align="center" space-after="0.2cm">
-            FÖLDMÉRÉSI FÖLDKÖNYV
-          </fo:block>
-
-          <fo:block font-size="12pt" text-align="center" space-after="0.2cm">
-            Ügyazonosító: FADATSZOLG
-          </fo:block>
-
-          <fo:block font-size="12pt" text-align="center">
-            2026.12.24. 08:00:00
-          </fo:block>
-
-          <!-- Double line -->
-          <fo:block border-bottom="0.5pt solid black" margin-top="0.2cm"/>
-          <fo:block border-bottom="0.5pt solid black" margin-top="0.05cm" margin-bottom="0.3cm"/>
 
           <fo:block font-size="12pt" font-weight="bold" text-align="center">
             Érintett ingatlan(ok)
@@ -167,12 +197,6 @@
           </fo:table>
 
           <fo:block break-before="page">
-            <fo:marker marker-class-name="header-info">
-              <fo:block>SOE EMK GKI
-              </fo:block>
-            </fo:marker>
-          </fo:block>
-          <fo:block>
             1.
             <xsl:value-of select="ingatlanok/ingatlanDTO/azonosito/telepules/value"/>,
             <xsl:call-template name="formatFekves">
@@ -356,9 +380,9 @@
                             <xsl:value-of select="jogosult/adat/teljesMegnevezes"/>
                           </xsl:otherwise>
                         </xsl:choose>
-                    </fo:block>
-                  </fo:table-cell>
-                </fo:table-row>
+                      </fo:block>
+                    </fo:table-cell>
+                  </fo:table-row>
                   <fo:table-row>
                     <fo:table-cell background-color="#f0f0f0" border="1pt solid black">
                       <fo:block>
@@ -390,12 +414,6 @@
                 </fo:table-body>
               </fo:table>
             </xsl:for-each>
-            <!--
-                <fo:block break-after="page">
-                 <fo:marker marker-class-name="header-info">
-                 SOE EMK GKI
-                 </fo:marker>
-                 </fo:block> -->
           </xsl:for-each>
           <fo:block id="vege"/>
         </fo:flow>
